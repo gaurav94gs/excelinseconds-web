@@ -619,7 +619,7 @@ const LIVE_URL='https://script.google.com/macros/s/AKfycbys8RcVDYWjez5j-01AvPNKj
 /* download through the page script: the file comes from the script, Drive is never opened */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.dl[data-id]');if(!a)return;e.preventDefault();if(a.dataset.busy)return;
  if(IAB){const n=document.getElementById('iab');if(n){n.hidden=false;n.scrollIntoView({behavior:'smooth',block:'center'})}}
- a.dataset.busy=1;const h=a.innerHTML;a.innerHTML=ic+'Download ho rahi hai...';
+ a.dataset.busy=1;const h=a.innerHTML;a.innerHTML=ic+'Downloading...';
  fetch(LIVE_URL+'?f='+encodeURIComponent(a.dataset.id)).then(r=>r.json()).then(j=>{if(!j.b)throw 0;const s=atob(j.b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
   const url=URL.createObjectURL(new Blob([u],{type:j.m||'application/octet-stream'})),x=document.createElement('a');x.href=url;x.download=j.n||'practice-file';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);a.innerHTML=h})
  .catch(()=>{a.innerHTML=ic+'Phir try karo';setTimeout(()=>{a.innerHTML=h},3000)}).finally(()=>{delete a.dataset.busy})});
