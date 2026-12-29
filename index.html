@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excel in Seconds free files</title><link rel="icon" type="image/jpeg" href="favicon.jpg"><link rel="apple-touch-icon" href="favicon.jpg"><link rel="preload" as="image" href="photo.webp?v=4" fetchpriority="high"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<meta name="claude:search" content="A branded page for the Excel in Seconds creator, styled like an Excel workbook, where viewers type the keyword from a reel or carousel into a formula bar and the sheet filters to that free practice file with a download button. It shows the creator's photo framed as a selected cell, live counts like a dashboard, sheet tabs to filter reels, carousels and PDFs, and follow and contact sections. Similar to a link-in-bio or resource library page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,600..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--g:#0b4d2c;--g2:#107c41;--g3:#1e9e57;--y:#ffc832;--bg:light-dark(#ffffff,#0b120e);--ink:light-dark(#0f1f17,#ebf4ee);--mut:light-dark(#53665b,#9fb3a7);--cell:light-dark(#ffffff,#111b15);--hd:light-dark(#eef3ef,#18241d);--grid:light-dark(#dbe3dd,#25362c);--sel:light-dark(#e6f4ea,#14301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:118%;font-weight:850;line-height:1.04;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+.sf{font-family:"DM Serif Display",Georgia,serif;font-style:italic;font-weight:400;font-stretch:normal;letter-spacing:0;color:var(--g2)}
+.hero .sf,.fol .sf,.mailbox .sf,.c1 .sf,.c2 .sf{color:var(--y)}
+:root[data-theme=dark] .sf{color:var(--y)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sf{color:var(--y)}}
+h1 .sf,h2 .sf,h3 .sf{display:block;font-size:1.08em;line-height:1.05;margin-top:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* hero */
+.hero{background:var(--g);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:96px 30px;pointer-events:none}
+.cols{position:relative;display:grid;grid-template-columns:40px repeat(8,minmax(0,1fr));font:600 12px Inter;color:#9fd1b3;border-bottom:1px solid rgba(255,255,255,.14);height:30px;align-items:center;text-align:center}
+.cols span:first-child{border-right:1px solid rgba(255,255,255,.14);height:100%}
+.hg{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:34px;align-items:center;padding:34px 0 40px}
+.who{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:5px 14px 5px 6px;font-weight:600;font-size:14px}
+.who i{width:22px;height:22px;border-radius:6px;background:var(--g3);display:grid;place-items:center;font:700 13px Inter;font-style:normal}
+.hero h1{font-size:clamp(34px,5.6vw,58px);margin:16px 0 14px}
+.hero h1 em{font-style:normal;color:var(--y)}
+.lead{font-size:17px;color:#d7ecdf;max-width:33em;margin:0 0 22px}
+.fbar{display:flex;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -16px rgba(0,0,0,.55),0 0 0 3px var(--y);color:#0f1f17}
+.fbar .nb{flex:none;width:92px;display:flex;align-items:center;justify-content:center;background:#f1f4f2;border-right:1px solid #d5ddd7;font:700 14px "JetBrains Mono",monospace;color:#33503f;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 6px}
+.fbar .fx{flex:none;display:flex;align-items:center;padding:0 10px;font:italic 700 17px Georgia,serif;color:var(--g2);border-right:1px solid #d5ddd7}
+.fbar label{flex:1;display:flex;align-items:center;font:600 17px "JetBrains Mono",monospace;padding-left:12px;gap:2px;white-space:nowrap;overflow:hidden}
+.fbar label b{color:var(--g2);font-weight:700}
+.fbar input{flex:1;width:100%;border:0;outline:none;font:700 17px "JetBrains Mono",monospace;color:#0f1f17;background:transparent;padding:16px 0;text-transform:uppercase}
+.fbar input::placeholder{color:#9aa79f;text-transform:none;font-weight:500}
+.fbar button{flex:none;border:0;background:var(--g2);color:#fff;font:700 16px Inter;padding:0 20px;cursor:pointer;min-height:56px}
+.hint{font-size:14px;color:#bfe0cb;margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px;max-width:420px}
+.kpi{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font:850 clamp(20px,2.4vw,28px)/1.05 Archivo,sans-serif;overflow-wrap:anywhere;font-stretch:118%;color:var(--y)}
+.kpi span{font-size:13px;color:#cfe7d8}
+.photo{position:relative;justify-self:center;width:min(100%,360px)}
+.photo .frame{position:relative;border:3px solid var(--g3);outline:2px solid rgba(255,255,255,.85);outline-offset:3px;background:#0f1f17}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:893/1152;object-fit:contain}
+.photo .handle{position:absolute;right:-9px;bottom:-9px;width:14px;height:14px;background:var(--g3);border:2px solid #fff}
+.photo .cref{position:absolute;top:-34px;left:-3px;background:var(--g3);color:#fff;font:700 13px "JetBrains Mono",monospace;padding:6px 10px}
+.photo .note{position:absolute;left:-26px;bottom:34px;background:#fffbea;color:#3d3200;border:1px solid #e8d48a;padding:10px 14px;box-shadow:4px 6px 0 rgba(0,0,0,.25);font-size:14px;line-height:1.3;max-width:220px}
+.photo .note b{display:block;font:italic 22px "DM Serif Display",Georgia,serif;color:#0f1f17}
+.photo .tri{position:absolute;right:0;top:0;border-left:16px solid transparent;border-top:16px solid #e23b3b}
+
+.stamp{position:absolute;right:-58px;top:50%;width:122px;height:122px;margin-top:-61px;color:#d0141c;transform:rotate(-14deg);--paper:#fff8f0;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3));pointer-events:none}
+.kpi.rs{position:relative;padding-right:60px}
+@media(max-width:640px){.stamp{width:96px;height:96px;margin-top:-48px;right:-30px}.kpi.rs{padding-right:56px}.kpis{max-width:calc(100% - 30px)}}
+/* sheet */
+.sheetwrap{padding:34px 0 10px}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sh h2{font-size:clamp(26px,3.6vw,36px)}
+.sh p{margin:4px 0 0;color:var(--mut)}
+.book{border:1px solid var(--grid);border-radius:14px;overflow:hidden;background:var(--cell);box-shadow:0 20px 40px -28px rgba(0,40,20,.45)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-right:1px solid var(--grid);border-bottom:1px solid var(--grid);padding:10px 12px;text-align:left;vertical-align:middle}
+th:last-child,td:last-child{border-right:0}
+thead th{background:var(--hd);font:600 12px Inter;color:var(--mut);padding:6px 12px;text-align:center}
+thead tr+tr th{font-size:13px;color:var(--ink);text-align:left;padding:9px 12px}
+.rn{width:44px;background:var(--hd);color:var(--mut);font:600 12px Inter;text-align:center;padding:0}
+tbody tr:hover td:not(.rn){background:var(--sel)}
+.k{font:700 14px "JetBrains Mono",monospace;color:var(--g2);white-space:nowrap}
+:root[data-theme=dark] .k{color:#5fd48f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .k{color:#5fd48f}}
+.ty{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px}
+.ty.Reel{background:#dff3e6;color:#0b5a2f}.ty.Carousel{background:#fff1c7;color:#6b4d00}.ty.PDF{background:#fde2e1;color:#8a1f1a}
+.dl{display:inline-flex;align-items:center;gap:7px;background:var(--g2);color:#fff;text-decoration:none;font:700 14px Inter;border-radius:9px;padding:9px 14px;min-height:44px;white-space:nowrap}
+.dl:hover{background:var(--g3)}
+.vc{white-space:nowrap}
+.mini{display:inline-flex;background:#fff;border:2px solid #d6e3db;border-radius:11px;overflow:hidden}
+.mini a{display:flex;align-items:center;justify-content:center;width:44px;height:40px}
+.mini a+a{border-left:1px solid #e3ece6}
+.mini a:hover{background:#f1f7f3}
+.mini svg{height:20px;width:auto}
+.nov{font:600 12px Inter;color:var(--mut)}
+.soon2{display:inline-block;background:#fff4c7;color:#6b5200;border-radius:8px;padding:6px 10px;font-weight:700}
+.dl.off{background:var(--hd);color:var(--mut);border:1px dashed var(--grid);cursor:not-allowed}.dl.off:hover{background:var(--hd)}
+.dl svg{width:16px;height:16px}
+tr.hit td:not(.rn){background:var(--sel)}
+tr.hit td.k{box-shadow:inset 3px 0 0 var(--g3)}
+.tabs{display:flex;align-items:stretch;gap:2px;background:var(--hd);border-top:1px solid var(--grid);padding:0 8px;overflow-x:auto}
+.tabs button{border:0;background:transparent;color:var(--mut);font:600 14px Inter;padding:10px 16px;min-height:44px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--cell);color:var(--g2);border-bottom-color:var(--g2)}
+.status{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;background:var(--g2);color:#e6f5ec;font-size:13px;padding:6px 14px}
+.status b{color:#fff}
+.empty td{padding:22px;text-align:center;color:var(--mut)}
+
+
+/* series */
+.ser{border:2px solid var(--g3);border-radius:16px;padding:16px;margin-bottom:16px;background:var(--cell)}
+.ser h3{font-size:22px;margin:0 0 4px}
+.ser>p{margin:0 0 14px;color:var(--mut);font-size:15px}
+.eps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ep{border:1px solid var(--grid);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.cov{position:relative;aspect-ratio:4/3;background:var(--g);color:#fff;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:8px;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:40px 16px}
+.cov .pt{position:absolute;top:10px;left:10px;background:#0f1f17;color:var(--y);border:1px solid var(--y);border-radius:99px;font:700 11px Inter;padding:2px 9px}
+.cov b{font:850 clamp(17px,2vw,21px)/1.08 Archivo,sans-serif;font-stretch:115%;text-transform:uppercase}
+.cov i{font-family:"DM Serif Display",Georgia,serif;font-style:italic;font-size:18px;align-self:start;background:var(--y);color:#1d1600;padding:3px 9px;transform:rotate(-2deg)}
+.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ep .bt{display:flex;justify-content:center;align-items:center;padding:12px}
+.ep .grp{display:inline-flex;align-items:stretch;background:#fff;border:2px solid #d6e3db;border-radius:14px;overflow:hidden;box-shadow:0 2px 0 #d6e3db}
+.ep .grp a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:84px;min-height:64px;padding:8px 12px;text-decoration:none;color:#0f1f17;font:700 12px Inter}
+.ep .grp a+a{border-left:1px solid #e3ece6}
+.ep .grp a:hover{background:#f1f7f3}
+.ep .grp svg{height:24px;width:auto}
+.ep .soon{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;border-radius:10px;background:var(--hd);color:var(--mut);font-weight:600;font-size:13px;text-align:center;padding:0 6px}
+.ser.one .eps{grid-template-columns:minmax(0,1fr)}
+.ep.wide{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:stretch}
+
+.rel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-weight:600;font-size:14px;color:var(--mut)}
+.rel button{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 12px;min-height:40px;font:700 13px "JetBrains Mono",monospace;cursor:pointer}
+.rel button:hover{border-color:var(--g3)}
+@media(max-width:700px){.ep.wide{grid-template-columns:minmax(0,1fr)}}
+.ser .pl svg{height:18px;width:auto}.ser .pl{display:inline-flex;margin-top:12px;align-items:center;gap:8px;background:#fff;color:#0f1f17;border:2px solid #d6e3db;text-decoration:none;font:700 14px Inter;border-radius:10px;padding:10px 14px;min-height:44px}
+.covlink{position:absolute;inset:0;z-index:3;display:block}
+.cov img.pc{object-fit:contain;background:#0b4d2c}
+.cov .play.corner{left:auto;top:auto;right:12px;bottom:12px;transform:none}
+.cov .play.corner svg{width:46px}
+.cov:hover .play.corner{transform:scale(1.08)}
+.covlink:hover{background:rgba(0,0,0,.12)}
+.cov .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45));transition:transform .15s}
+.cov .play svg{width:68px;height:auto}
+.cov:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+.ep.wide .side{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:18px 20px;text-align:center}
+.msg h4{margin:0 0 6px;font:850 22px/1.15 Archivo,sans-serif;font-stretch:112%;color:var(--ink)}
+.msg h4 .sf{display:inline;font-size:1.12em}
+.msg p{margin:0;color:var(--mut);font-size:15px;line-height:1.55;max-width:46ch}
+.ser .msg{margin:6px 0 14px}
+.subnow{display:inline-flex;align-items:center;gap:8px;background:#e11d1d;color:#fff;text-decoration:none;font:800 15px Inter;border-radius:999px;padding:10px 18px;min-height:46px;margin-top:4px;box-shadow:0 3px 0 #9d0f0f}
+.subnow svg{height:18px;width:auto}
+.subnow svg rect{fill:#fff}.subnow svg path{fill:#e11d1d}
+.subnow:hover{background:#c81414}
+.player{display:none;margin-bottom:14px;border-radius:12px;overflow:hidden;background:#000}
+.player.on{display:block}
+.player iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+@media(max-width:700px){.eps{grid-template-columns:minmax(0,1fr)}.cov{aspect-ratio:auto;min-height:120px;padding-top:36px}}
+.fol{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center;background:#0f1f17;color:#ebf4ee;border-radius:18px;padding:22px;margin:26px 0 0}
+.fol h2{font-size:clamp(22px,3vw,30px);color:#fff}
+.fol p{margin:8px 0 0;color:#b9cfc2;font-size:15px}
+.fb3{display:grid;gap:10px}
+.fb3 a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;font:800 16px Inter;color:#fff;text-decoration:none}
+.fb3 a{background:#fff;color:#0f1f17;gap:12px;justify-content:flex-start;padding:0 18px}.fb3 a:hover{background:#f1f7f3}
+.lgb{display:inline-flex}.fb3 .lg{height:26px;width:auto}
+@media(max-width:760px){.fol{grid-template-columns:minmax(0,1fr)}}
+/* cta */
+.cta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:30px 0 40px}
+.cta.solo{grid-template-columns:minmax(0,1fr);max-width:560px;margin:0 auto}
+.cc[hidden]{display:none}
+.cc{border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.cc h3{font-size:23px}
+.cc p{margin:0}
+.c1{background:linear-gradient(135deg,#7b2ff7,#e1306c 55%,#f9a03f);color:#fff}
+.c2{background:#128c4a;color:#fff}
+.c3{background:var(--y);color:#1d1600}
+.price{font:900 46px/1 Archivo,sans-serif;font-stretch:125%}
+.btn{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:11px;padding:10px 18px;min-height:46px;font:700 16px Inter;cursor:pointer;text-decoration:none;margin-top:auto}
+.b1,.b2{background:#fff;color:#111}.b3{background:#1d1600;color:#fff}
+.btn[aria-disabled=true]{cursor:default}
+.cc .note{font-size:12px;opacity:.85}
+.kit{margin:0;padding-left:18px;font-size:14px;line-height:1.45}.kit li{margin:2px 0}.cc .small{font-size:13px}
+
+/* follow + email, as in the doc */
+.follow{background:var(--hd);border-top:1px solid var(--grid)}
+.follow .wrap{padding-top:34px;padding-bottom:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.follow h2{font-size:clamp(24px,3vw,30px);margin-bottom:14px}
+.soc{display:flex;flex-wrap:wrap;gap:10px}
+.soc a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 18px;min-height:48px;color:#fff}
+.soc svg{width:auto;height:22px}
+.soc a{background:#fff;color:#0f1f17;border:2px solid var(--grid)}.soc a:hover{border-color:var(--g3)}
+.mailbox{background:var(--g);color:#fff;border-radius:16px;padding:22px}
+.mailbox h2{color:#fff;margin-bottom:8px}
+.mailbox p{margin:0 0 14px;color:#d7ecdf}
+.mailbox a{display:inline-block;background:var(--y);color:#1d1600;font:700 16px "JetBrains Mono",monospace;padding:12px 16px;border-radius:11px;text-decoration:none;overflow-wrap:anywhere}
+footer{background:#071f12;color:#9fc4ad;font-size:13px}
+footer .wrap{padding-top:16px;padding-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+
+@media(max-width:860px){
+ .hg{grid-template-columns:minmax(0,1fr);gap:40px}
+ .photo{width:min(78%,300px)}
+ .photo .note{left:-14px}
+ .cta,.follow .wrap{grid-template-columns:minmax(0,1fr)}
+ .cols{grid-template-columns:32px repeat(5,minmax(0,1fr))}.cols span:nth-child(n+7){display:none}
+}
+@media(max-width:640px){
+ .kpi b{font-size:18px}
+ .fbar .nb{display:none}
+ .fbar label b.f{display:none}
+ thead{display:none}
+ table,tbody{display:block}
+ tbody tr{display:grid;grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"rn k ty" "rn t t" "rn d d" "rn v v";border-bottom:1px solid var(--grid);padding:10px 12px 12px 0;gap:4px 10px}
+ td{border:0;padding:0}
+ .rn{grid-area:rn;background:transparent;align-self:start;padding-top:2px}
+ td.k{grid-area:k}td.tc{grid-area:ty}td.t{grid-area:t;font-weight:600}td.dc{grid-area:d}td.vc{grid-area:v}
+ .dl{width:100%;justify-content:center}
+ tr.hit td.k{box-shadow:none}
+ .empty td{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="cols" aria-hidden="true"><span></span><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span></div>
+ <div class="wrap hg">
+  <div>
+   <span class="who"><i>X</i>Excel in Seconds · roz ek trick</span>
+   <h1>Reel ka keyword likho, <em class="sf">file tumhari.</em></h1>
+   <p class="lead">Jo keyword comment kiya tha, neeche formula bar me likho. Sheet khud filter hogi aur file ek tap me download. Dekho nahi, karke seekho.</p>
+   <p id="iab" hidden style="margin:10px 0 0;padding:8px 12px;border-radius:8px;background:#fff6d6;border:1px solid #f1d27a;color:#5a4500;font-size:14px;line-height:1.4">Instagram ya Facebook ke andar download na ho, to upar ⋯ dabao aur <b>Open in browser</b> chuno.</p>
+   <form class="fbar" id="sf" role="search">
+    <span class="nb" id="nb" aria-hidden="true">A1</span>
+    <span class="fx" aria-hidden="true">fx</span>
+    <label for="q"><b class="f">=FILE("</b><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Type here"><b>")</b></label>
+    <button type="submit">Enter</button>
+   </form>
+   <p class="hint">File laptop ya Excel app me kholo, tabhi formula khud chala paoge.</p>
+   <div class="kpis">
+    <div class="kpi"><b>Type</b><span>your keyword</span></div>
+    <div class="kpi rs"><b>₹0</b><span>absolutely free, no charge</span>
+     <svg class="stamp" viewBox="0 0 200 200" role="img" aria-label="Certified: 100% free files by excelinseconds_gaurav">
+    <defs><path id="st" d="M30,100 A70,70 0 0,1 170,100"/><path id="sb" d="M19,100 A81,81 0 0,0 181,100"/>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.6"/><feComposite in="SourceGraphic" operator="in"/></filter></defs>
+    <circle cx="100" cy="100" r="99" fill="#fffdf6"/>
+     <g filter="url(#rough)" fill="currentColor" font-family="Archivo,sans-serif" font-weight="800">
+     <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="5"/>
+     <circle cx="100" cy="100" r="87" fill="none" stroke="currentColor" stroke-width="1.6"/>
+     <circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" stroke-width="1.6"/>
+     <text font-size="15" letter-spacing="1.8" text-anchor="middle"><textPath href="#st" startOffset="50%">★ ABSOLUTELY FREE ★</textPath></text>
+     <text font-family="JetBrains Mono,monospace" font-weight="700" font-size="11.5" text-anchor="middle"><textPath href="#sb" startOffset="50%" textLength="214" lengthAdjust="spacingAndGlyphs">★ @excelinseconds_gaurav ★</textPath></text>
+     <text x="100" y="92" text-anchor="middle" font-stretch="125%" font-weight="900" font-size="33">100%</text>
+     <text x="100" y="117" text-anchor="middle" font-stretch="125%" font-weight="900" font-size="24">FREE</text>
+     <rect x="52" y="124" width="96" height="17" rx="2" transform="rotate(-6 100 132)"/>
+     <text x="100" y="137" text-anchor="middle" font-size="11" letter-spacing="2" fill="var(--paper)" transform="rotate(-6 100 132)">CERTIFIED</text>
+    </g>
+   </svg>
+    </div>
+   </div>
+  </div>
+  <div class="photo">
+   <span class="cref" aria-hidden="true">B2 · Gaurav</span>
+   <div class="frame">
+    <img src="photo.webp?v=4" alt="Gaurav, Excel in Seconds" width="893" height="1152" fetchpriority="high" decoding="async">
+    <span class="tri" aria-hidden="true"></span>
+    <span class="handle" aria-hidden="true"></span>
+   </div>
+   <div class="note"><b>Gaurav</b>Excel in Seconds. Office ka Excel, aasaan Hinglish me.</div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="sheetwrap" aria-labelledby="sht">
+  <div class="sh">
+   <div><h2 id="sht">Practice <span class="sf">files</span></h2><p>Sabse nayi file sabse upar. Keyword par tap karke bhi dhundh sakte ho.</p></div>
+  </div>
+  <div id="series"></div>
+  <div class="book">
+   <table>
+    <thead>
+     <tr><th class="rn"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+     <tr><th class="rn">1</th><th>Keyword</th><th>Topic</th><th>Type</th><th>File</th><th>Video</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+   </table>
+   <div class="tabs" id="tabs" role="group" aria-label="Type">
+    <button type="button" data-t="" aria-pressed="true">Sab files</button>
+    <button type="button" data-t="Reel" aria-pressed="false">Reels</button>
+    <button type="button" data-t="Carousel" aria-pressed="false">Carousels</button>
+    <button type="button" data-t="PDF" aria-pressed="false">PDF</button>
+   </div>
+   <div class="status" aria-live="polite"><span id="st">Ready</span><span>Count: <b id="cnt">0</b></span></div>
+  </div>
+ </section>
+
+
+ <section class="fol" aria-labelledby="folh">
+  <div><h2 id="folh">Roz ek nayi Excel trick, <span class="sf">seedha tumhare feed me</span></h2><p>Ek tap: YouTube par subscribe ka box khulega. Instagram aur Facebook par profile khulegi, wahan Follow dabao.</p></div>
+  <div class="fb3">
+   <a class="s-yt" href="https://www.youtube.com/@excelinseconds94.gaurav?sub_confirmation=1" target="_blank" rel="noopener"><span class="lgb"><svg class="lg" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.2 5.8v8.4l7.3-4.2z" fill="#fff"/></svg></span>Subscribe on YouTube</a>
+   <a class="s-ig" href="https://www.instagram.com/excelinseconds_gaurav/" target="_blank" rel="noopener"><span class="lgb"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6.5" fill="url(#igg)"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="16.4" cy="7.6" r="1.05" fill="#fff"/></svg></span>Follow on Instagram</a>
+   <a class="s-fb" href="https://www.facebook.com/excelinseconds94.gaurav" target="_blank" rel="noopener"><span class="lgb"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M16.7 15.5l.5-3.5h-3.4V9.8c0-1 .5-1.9 2-1.9h1.5v-3s-1.4-.2-2.7-.2c-2.7 0-4.5 1.6-4.5 4.7V12h-3v3.5h3V24h3.7v-8.5z" fill="#fff"/></svg></span>Follow on Facebook</a>
+  </div>
+ </section>
+ <div class="cta solo">
+  <div class="cc c1" hidden>
+   <h3>Instagram <span class="sf">channel</span></h3>
+   <p>Nayi file aate hi notification, saath me poll aur roz ki trick.</p>
+   <a class="btn b1" id="ig" href="#" aria-disabled="true">Channel join karo</a>
+   <p class="note">Preview: channel ka link abhi lagna baaki hai.</p>
+  </div>
+  <div class="cc c2" hidden>
+   <h3>WhatsApp <span class="sf">community</span></h3>
+   <p>Roz ki trick, doubt aur nayi files, ek hi jagah.</p>
+   <a class="btn b2" id="wa" href="#" aria-disabled="true">Community join karo</a>
+   <p class="note">Preview: invite link abhi lagna baaki hai.</p>
+  </div>
+  <div class="cc c3">
+   <h3>₹99 Office <span class="sf">Excel Kit</span></h3>
+   <div class="price">₹99</div>
+   <p>10 ready office files aur 2 PDF. Apna data daalo, kaam turant ready.</p>
+   <ul class="kit">
+    <li>MIS sales dashboard</li><li>Salary sheet + payslip</li><li>Attendance + leave</li><li>GST invoice maker</li><li>Udhaar, stock, bank reco</li><li>Task, job tracker, formula finder</li><li>PDF: 50 interview sawaal, shortcut sheet</li>
+   </ul>
+   <p class="small">Excel 2016 aur naye me, bina macro. File na chale to theek karenge ya ₹99 wapas.</p>
+   <a class="btn b3" id="pk" href="#" aria-disabled="true">11 Jan ko launch</a>
+   <p class="note">Preview: payment link launch par lagega. Free files free hi rahengi.</p>
+  </div>
+ </div>
+</main>
+
+<section class="follow">
+ <div class="wrap">
+  <div>
+   <h2>Roz ek nayi Excel trick ke liye <span class="sf">follow karo:</span></h2>
+   <div class="soc">
+    <a class="ig" href="https://www.instagram.com/excelinseconds_gaurav/"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6.5" fill="url(#igg)"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="16.4" cy="7.6" r="1.05" fill="#fff"/></svg>Instagram</a>
+    <a class="fb" href="https://www.facebook.com/excelinseconds94.gaurav"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M16.7 15.5l.5-3.5h-3.4V9.8c0-1 .5-1.9 2-1.9h1.5v-3s-1.4-.2-2.7-.2c-2.7 0-4.5 1.6-4.5 4.7V12h-3v3.5h3V24h3.7v-8.5z" fill="#fff"/></svg>Facebook</a>
+    <a class="yt" href="https://www.youtube.com/@excelinseconds94.gaurav"><svg class="lg" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.2 5.8v8.4l7.3-4.2z" fill="#fff"/></svg>YouTube</a>
+   </div>
+  </div>
+  <div class="mailbox">
+   <h2>Excel ya AI ka kaam <span class="sf">karwana hai?</span></h2>
+   <p>Personal Excel aur AI automation, business reports ya sales reports ke solutions chahiye, to email karo:</p>
+   <a href="mailto:digitalsaathiindia@gmail.com">digitalsaathiindia@gmail.com</a>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap"><span>Excel in Seconds · Gaurav</span><span>Dekho nahi, karke seekho</span></div></footer>
+
+<script>
+{
+const D=[{"k":"NOTES","files":[{"t":"Meri kitni chhutti bachi?","id":"12XvWdzCQnj-svHvmF2piM1B7koafAMvU","c":"Carousel"},{"t":"Ek customer, 4 spelling, total galat","id":"1rMHJCC8Ja2R8ZJGMsYNIfwx8zJDpbUm9","c":"Carousel"},{"t":"Boss: kal wali file me kya badla?","id":"1_3uBJCx_uE0IEUhmDwHt_sDMNeZkrp6X","c":"Carousel"},{"t":"Cheque par ₹1,25,000 shabdon me","id":"1vZYgKyxhtdJ8y5dAGEkEWjNTUvE1HkTb","c":"Carousel"},{"t":"Ek room, do guest, booking takra gayi","id":"1OUTTS0DBW_KTKvydq5Uu4GjJo1m5ZRO9","c":"Carousel"},{"t":"Filter lagakar paste, data galat rows me","id":"1PG9o_DBdYtu9uuZ1HXp0AW5NaAHQyy1X","c":"Carousel"},{"t":"Bank me ₹48,000 aaye, kisne bheje?","id":"1SJNuhb6VF0Cc68s8iBjUuFywdmSTTn2U","c":"Carousel"},{"t":"50 ghar ka maintenance, kisne nahi diya?","id":"1RtOFt4WOuFVTsEvY2u2ERoisL1fknfXX","c":"Carousel"},{"t":"Trip khatam, kaun kisko kitna de?","id":"1SuJC4olzJrUJ7ovyhxZR0CBCj7CO9ZlX","c":"Carousel"}]},{"k":"XLOOKUP","files":[{"t":"XLOOKUP se darr? Part 1, 2, 3","id":"","c":"Series","locked":true}]},{"k":"PERCENT","files":[{"t":"Percentage, share aur GST, Part 1, 2, 3","id":"","c":"Series","locked":true}]},{"k":"EXPLAIN","files":[{"t":"AI se lamba formula samjho","id":"1VBZmxZ5XasolMc1014ITth6FHHm5OehL","c":"Reel"}]},{"k":"HIGHLIGHT","files":[{"t":"Naam likho, row khud chamke","id":"189p9A9pSD8_DSLK_XZdm4XfTAlxfqQfU","c":"Reel"}]},{"k":"REPORT","files":[{"t":"12 sheets ka total ek formula me","id":"1ayHQZ5s_CU2TvCSkn9X8dkqPMjohiV-X","c":"Reel"}]},{"k":"WINMAC","files":[{"t":"Windows vs Mac, poori shortcut list","id":"1wXhklZRBYc5ZWoMdebzpbwS_PUbod274","c":"PDF"},{"t":"Mac par ye 6 buttons badal gaye","id":"1XDoaO9ZSKYXjDaKpjkANthxvTEUMshjV","c":"Reel"},{"t":"Windows ka shortcut Mac par fail?","id":"1qKLvCnGzG-KL9iMSzRa-sZxETUOu9T_l","c":"Reel"}]},{"k":"INVOICE","files":[{"t":"Invoice number khud banega","id":"16upluObN2qe-bcwYAZ4_JxlVqCvjSD2D","c":"Reel"}]},{"k":"AVERAGE","files":[{"t":"Absent ke zero se average galat","id":"1RyoSv3kQBYeSU6MqVnvTFqOZXcN8FviX","c":"Reel"}]},{"k":"SLICER","files":[{"t":"Slicer se ek click me filter","id":"1f6EPpjdeLOFKREKyTZhvg1AAG2ltY2ka","c":"Reel"}]},{"k":"TOPPER","files":[{"t":"Sort kiye bina topper aur 2nd topper","id":"1b3TxKmXdWKz5yXg5NiB2ZtT3Yx2-BpHL","c":"Reel"}]},{"k":"SUM","files":[{"t":"Alt+= se saare total ek saath","id":"1SSWwogxntBdVFu6lLOfamIN9tlF9uWWP","c":"Reel"}]},{"k":"DIGIT","files":[{"t":"16 digit number ka sahi tareeka","id":"1Lk2d8NLC8o8z_rJK2nkP_ICsIJZrP2bz","c":"Reel"}]},{"k":"OLD","files":[{"t":"Purane Excel me bhi search box","id":"1sUL-IFUsfru4R_Uk_lUgT7svg6DhbSgP","c":"Reel"}]},{"k":"SALE","files":[{"t":"Saare price par ek saath discount","id":"1TOzNjnBQWJa2CgySVDo_HveK4x-BeOQH","c":"Reel"}]},{"k":"MIS REPORT","files":[{"t":"MIS report 10 minute me","id":"1WCtaRpvJND9T3_kAmEifESILRXDuPcu-","c":"Carousel"}]},{"k":"LARGE","files":[{"t":"Bina sort kiye 2nd highest salary","id":"19fC4k9bu1nEX4MwKMa8f22E47ljKryEd","c":"Reel"}]},{"k":"FORMULA","files":[{"t":"Interview ke 5 formula","id":"1JOc78v7oJjxxKYT25uh-OZq9H_YJfseW","c":"Carousel"},{"t":"Top 20 Excel formulas","id":"1FIEn1wFYuRdmOMqSDV_38_ncq4ZWEiMx","c":"PDF"}]},{"k":"WINNER","files":[{"t":"Lucky draw ka winner sabke saamne","id":"1Gr24vZQ4WIGku3XPyERCcKCbmMHyiowW","c":"Reel"}]},{"k":"SEARCH","files":[{"t":"Search box se city ya status ki list","id":"1xOB6pW0w7FTrthnRT-k2PiNCnPXekr4z","c":"Reel"}]},{"k":"KHATA","files":[{"t":"Mobile number se customer ka balance","id":"1rpVA6h0jnIWBW1M1egqJGr5MEXU_nFSA","c":"Reel"}]},{"k":"SALARY","files":[{"t":"Salary, PF aur net salary ka hisaab","id":"1kRHt5B1iZ2A9dHW-BjqnuDlEtDvQk7YV","c":"Carousel"}]},{"k":"BONUS","files":[{"t":"Target aur attendance dono par bonus","id":"1qSeRzK09VunUgSVE5acpqv9EeY0bup5K","c":"Reel"}]},{"k":"HOURS","files":[{"t":"24 ghante se zyada ka sahi total","id":"1Uyu2-3i1XKes0jr8T6c1Z1ncv-1qcvfU","c":"Reel"}]},{"k":"OVERTIME","files":[{"t":"In-out time se working hours aur overtime","id":"1yNEKh1A1DFdBmYtQpasICPmm45tVn5ho","c":"Reel"}]},{"k":"PIVOT","files":[{"t":"Pivot Table se darr? Part 1, 2, 3","id":"","c":"Series","locked":true},{"t":"Pivot Table, slicer aur timeline","id":"1zEL4SF3Z9_jyawkyx375u-GjOocefccR","c":"Reel"},{"t":"Pivot Table se boss ki report","id":"1WMoGM1AW4nfjQe_QsJq2Fsyx_W7HjlOG","c":"Carousel"}]},{"k":"FILTER","files":[{"t":"Filter ke baad total galat","id":"1fDTPmUtmotMtyMxnyyAb1MBDNeBxk58V","c":"Reel"}]},{"k":"PROMPT","files":[{"t":"AI se Excel formula likhwao","id":"1jc-5WVGKyVdIffiOz9h5nYLZDSU6reSZ","c":"Reel"}]},{"k":"GST","files":[{"t":"GST inclusive aur exclusive price","id":"1asYpT3oDzygFW8Gnz6H-DqQ-0wvq8fYW","c":"Reel"}]},{"k":"SHORTCUT","files":[{"t":"Ctrl+Shift+L se filter on/off","id":"1nVaba3aZ46Fg4PIhetascm3PXWDCtsK2","c":"Reel"}]},{"k":"DUPLICATE","files":[{"t":"COUNTIF se duplicate pakdo","id":"12KW56N_Qljw7NnAO8Wgfzdv9LHtreNFy","c":"Reel"}]},{"k":"IF","files":[{"t":"Target achieved ya missed","id":"1lN8J-AzHLqocWTRawZiY4kQkYC8DGPRK","c":"Reel"}]}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IAB=/Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(navigator.userAgent);if(IAB){const n=document.getElementById('iab');if(n)n.hidden=false}
+const norm=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');
+const slug=k=>k.replace(/\s+/g,'-');
+let R=D.flatMap(o=>o.files.map(f=>({k:o.k,...f})));
+const $=i=>document.getElementById(i);
+const q=$('q'),rows=$('rows'),nb=$('nb'),st=$('st'),cnt=$('cnt');
+let type='';
+
+const S={"XLOOKUP": {"title": "XLOOKUP se darr?|3 part series", "parts": [{"h": "XLOOKUP se darr lagta hai?", "s": "Bas 3 sawaal", "d": "Jald aa raha hai: 4 Jan"}, {"h": "XLOOKUP dikhta hi nahi?", "s": "INDEX + MATCH", "d": "Jald aa raha hai: 5 Jan"}, {"h": "MacBook pe Excel?", "s": "Cmd + T", "d": "Jald aa raha hai: 6 Jan"}]}, "PIVOT": {"title": "Pivot Table se darr?|3 part series", "parts": [{"h": "Pivot Table se darr lagta hai?", "s": "Bas 3 click", "d": "Jald aa raha hai: 7 Jan"}, {"h": "Naya data pivot me nahi aaya?", "s": "Table + Refresh", "d": "Jald aa raha hai: 8 Jan"}, {"h": "Boss ko dashboard chahiye?", "s": "Pivot + Slicer", "d": "Jald aa raha hai: 9 Jan"}]}, "PERCENT": {"title": "Percentage aur GST|3 part series", "parts": [{"h": "Percentage formula yaad nahi?", "s": "x100 mat karo", "d": "Jald aa raha hai: 10 Jan"}, {"h": "#DIV/0! aa gaya?", "s": "Bas ek $", "d": "Jald aa raha hai: 11 Jan"}, {"h": "GST me 18% minus? Galat!", "s": "Divide karo", "d": "Jald aa raha hai: 12 Jan"}]}};
+const VC={"SEARCH": "cover-search.webp", "OLD": "cover-old.webp", "SLICER": "cover-slicer.webp", "HIGHLIGHT": "cover-highlight.webp", "PIVOT": "cover-pivot.webp", "KHATA": "cover-khata.webp", "SALE": "cover-sale.webp", "TOPPER": "cover-topper.webp", "REPORT": "cover-report.webp"};
+const CP={
+"1SuJC4olzJrUJ7ovyhxZR0CBCj7CO9ZlX": {
+"ig": "https://www.instagram.com/p/DhVnva_E4zQ/",
+"fb": "https://facebook.com/61591633864784/posts/pfbid0Vd894bfgEe6RqhXH24EsgMjNHpGtUv7Nk3yuf1CmgwyfC7oRit8BMMBSDP1g5G4kl/",
+"yt": "https://www.youtube.com/post/UgkxBSyMPexFQWCbogbqqnBcLoQ-Rfi9_Evo"
+},
+"1RtOFt4WOuFVTsEvY2u2ERoisL1fknfXX": {
+"ig": "https://www.instagram.com/p/DhVoVKhk1ZP/",
+"fb": "https://facebook.com/61591633864784/posts/pfbid02vYdNPtSUheuSq6wo9DTViJtuSSQbyW4k7AFFFfhYhJtJuzbyjPcu89DzYC87MrnXl/",
+"yt": "https://www.youtube.com/post/UgkxYNDm2RCWKYjImL9hau2NisFmnYiCmi_0"
+},
+"1SJNuhb6VF0Cc68s8iBjUuFywdmSTTn2U": {
+"ig": "https://www.instagram.com/p/DhVodQEE3l2/",
+"fb": "https://facebook.com/61591633864784/posts/pfbid02VpbAnf1rHFYGc9G6U3KBKQXKB4arRUzHEKaTB5T1eZU5SZvQtEXwLEb6oeUtgPial/",
+"yt": "https://www.youtube.com/post/UgkxRzjrlzDJy-QSCKSvgRd59sLEkyrpD0Ft"
+},
+"1PG9o_DBdYtu9uuZ1HXp0AW5NaAHQyy1X": {
+"ig": "https://www.instagram.com/p/DhXJGk4D76Q/",
+"fb": "https://facebook.com/61591633864784/posts/pfbid02Lry7QMzB6fSavyj2KhJyQsPPuVPGkqoxsVhg9YLRmrxdWoCqYEc2cmXqibcJq2Hyl/",
+"yt": "https://www.youtube.com/post/UgkxQs9SMRlnbCKzv6eYGpBAc_Dz-nspZjx3"
+},
+"1OUTTS0DBW_KTKvydq5Uu4GjJo1m5ZRO9": {
+"ig": "https://www.instagram.com/p/DhXJOmlDy32/",
+"fb": "https://facebook.com/61591633864784/posts/pfbid033tmPXw4B3KkALA85KGMek6grjKnp4gceJVaBkF298ct3R8Y7Vms3gJzho2Y15sU1l/",
+"yt": "https://www.youtube.com/post/UgkxlUq7aYyGmtGnjqNDvnnGf06A8BlN0AEB"
+},
+"1vZYgKyxhtdJ8y5dAGEkEWjNTUvE1HkTb": {
+"ig": "https://www.instagram.com/p/DhXJUmEj-sG/",
+"fb": "https://facebook.com/61591633864784/posts/pfbid0VcUACcn8WG7qHXgEcGdgGhkWg53rNZfnDcAbJ7N8boVx8WvcpaTCEWLLRrzTDj1il/",
+"yt": "https://www.youtube.com/post/UgkxqeFvz86aQ8WP4sMiaZbr5DbDzWlO-n5p"
+},
+"1_3uBJCx_uE0IEUhmDwHt_sDMNeZkrp6X": {
+"ig": "https://www.instagram.com/p/DhXJcFJj8_X/",
+"fb": "https://facebook.com/61591633864784/posts/pfbid0gsmHaDF3rLD8RPLfKqXYdejSR9yBqmMcRcjBxpaVTkPYkaQuT6X1RXxmkQEaEwqrl/",
+"yt": "https://www.youtube.com/post/Ugkxx3XfiU-6VdV8tkdb5ha6wUYpipmXWxGq"
+},
+"1rMHJCC8Ja2R8ZJGMsYNIfwx8zJDpbUm9": {
+"ig": "https://www.instagram.com/p/DhXK2zjD_ct/",
+"fb": "https://facebook.com/61591633864784/posts/pfbid02XHtDdQk31vXZhwLFXjp1wPMmhqSh6BxtpWXSNzwr9cJDXdiyHT7uNUeQMkiL38ful/",
+"yt": "https://www.youtube.com/post/Ugkxn-bGIrh_b_gjqMgJ528QlCJLhXYj0zX8"
+},
+"12XvWdzCQnj-svHvmF2piM1B7koafAMvU": {
+"ig": "https://www.instagram.com/p/DhXLEvvDzxr/",
+"fb": "https://facebook.com/61591633864784/posts/pfbid0V6SHN7sD3MbhjNo6RP3HBTYFP7otHkHL8e1BzAhnrKwL3DK8aG2ANiTri3zcVrBHl/",
+"yt": "https://www.youtube.com/post/Ugkx7jKeB4HRkNKB1mDRJUPFEsuvQzoCmuTK"
+},
+"1WCtaRpvJND9T3_kAmEifESILRXDuPcu-": {
+"ig": "https://www.instagram.com/p/DhUV60zk1e4/",
+"fb": "https://facebook.com/61591633864784/posts/pfbid02AVsj1eHXWoHarbTDcpsmSkrpw8tBkWo2CBSXoDxjhrDspLNXLTAM4uFPUBfoWgYPl/",
+"yt": "https://www.youtube.com/post/Ugkx30FyHZYbzrR1bFO_NMl6V0Vl37MA5hVO"
+},
+"1FIEn1wFYuRdmOMqSDV_38_ncq4ZWEiMx": {
+"ig": "https://www.instagram.com/p/DhUVufCE60B/",
+"fb": "https://facebook.com/61591633864784/posts/pfbid032XNMvtSibaUbboAQbNsDrCPQnvaMAfhXP6h8CJwTN3YmNe8ytHV1oz523g8wWZLol/",
+"yt": "https://www.youtube.com/post/Ugkx8XV5CRY-ShMVzOFLQPLOFGqypfjDXP5f"
+},
+"1JOc78v7oJjxxKYT25uh-OZq9H_YJfseW": {
+"ig": "https://www.instagram.com/p/DhUVufCE60B/",
+"fb": "https://facebook.com/61591633864784/posts/pfbid032XNMvtSibaUbboAQbNsDrCPQnvaMAfhXP6h8CJwTN3YmNe8ytHV1oz523g8wWZLol/",
+"yt": "https://www.youtube.com/post/Ugkx8XV5CRY-ShMVzOFLQPLOFGqypfjDXP5f"
+}
+};
+const VX={
+"IF": {
+"yt": "https://www.youtube.com/watch?v=kV6_npwI_Oc",
+"ig": "https://www.instagram.com/reel/DhDWtF8NwUu/",
+"fb": "https://www.facebook.com/reel/1856726012143933"
+},
+"DUPLICATE": {
+"yt": "https://www.youtube.com/watch?v=UH0_DgAc7tg",
+"ig": "https://www.instagram.com/reel/DhF7E9BFJUJ/",
+"fb": "https://www.facebook.com/reel/1836973760934549"
+},
+"SHORTCUT": {
+"yt": "https://www.youtube.com/watch?v=YVMAMxrv4Ls",
+"ig": "https://www.instagram.com/reel/DhI5xUSQAzR/",
+"fb": "https://www.facebook.com/reel/30207574142261717"
+},
+"GST": {
+"yt": "https://www.youtube.com/watch?v=RGoI1_ol3sw",
+"ig": "https://www.instagram.com/reel/DhJFuaFp43B/",
+"fb": "https://www.facebook.com/reel/2161562471172041"
+},
+"PROMPT": {
+"yt": "https://www.youtube.com/watch?v=5k4dGKyQ_Ck",
+"ig": "https://www.instagram.com/reel/DhM4rNyPqVK/",
+"fb": "https://www.facebook.com/reel/2380160256082283"
+},
+"OVERTIME": {
+"yt": "https://www.youtube.com/watch?v=brp0L5TjTjE",
+"ig": "https://www.instagram.com/reel/DhRoXUiJIuo/",
+"fb": "https://www.facebook.com/reel/2652949185143390"
+},
+"BONUS": {
+"yt": "https://www.youtube.com/watch?v=KQ3nPMSNiu0",
+"ig": "https://www.instagram.com/reel/DhR-6VkpJIf/",
+"fb": "https://www.facebook.com/reel/1167625719241428"
+},
+"LARGE": {
+"yt": "https://www.youtube.com/watch?v=72YWmO7_11g",
+"ig": "https://www.instagram.com/reel/DhR_Atzpt8M/",
+"fb": "https://www.facebook.com/reel/2192367001405494"
+},
+"SUM": {
+"yt": "https://www.youtube.com/watch?v=oKu7mmZaiA0",
+"ig": "https://www.instagram.com/reel/DhUjs_PP59U/",
+"fb": "https://www.facebook.com/reel/1840077690555179"
+},
+"INVOICE": {
+"yt": "https://www.youtube.com/watch?v=jkDypx5ywx8",
+"ig": "https://www.instagram.com/reel/DhUjz2GPEkW/",
+"fb": "https://www.facebook.com/reel/3026573887720432"
+},
+"EXPLAIN": {
+"yt": "https://www.youtube.com/watch?v=TbZV71zKP_A",
+"ig": "https://www.instagram.com/reel/DhUj8cxv4gk/",
+"fb": "https://www.facebook.com/reel/1930583711617097"
+},
+"FILTER": {
+"yt": "https://www.youtube.com/watch?v=UvgsdvAz2I0",
+"ig": "https://www.instagram.com/reel/DhSCp_mupQw/",
+"fb": "https://www.facebook.com/reel/1936538641044640"
+},
+"HOURS": {
+"yt": "https://www.youtube.com/watch?v=AUcYiw-xWzU",
+"ig": "https://www.instagram.com/reel/DhZY_9diut1/",
+"fb": "https://www.facebook.com/reel/1900884354600342"
+},
+"WINNER": {
+"yt": "https://www.youtube.com/watch?v=xAFCkCRoEsI",
+"ig": "https://www.instagram.com/reel/Dhb9ypih-OB/",
+"fb": "https://www.facebook.com/reel/1487977610194005"
+},
+"DIGIT": {
+"yt": "https://www.youtube.com/watch?v=jNEKcW_o_Wo",
+"ig": "https://www.instagram.com/reel/DheilGcBTNT/",
+"fb": "https://www.facebook.com/reel/1575119588002267"
+},
+"AVERAGE": {
+"yt": "https://www.youtube.com/watch?v=4z1lJOnKYbE",
+"fb": "https://www.facebook.com/reel/3366844033705714"
+},
+"SEARCH": {
+"ig": "https://www.instagram.com/reel/DhV7jBzqCY5/"
+},
+"OLD": {
+"ig": "https://www.instagram.com/reel/DhYgbumSZ_9/"
+},
+"SLICER": {
+"ig": "https://www.instagram.com/reel/DhbFIjONNWN/"
+},
+"HIGHLIGHT": {
+"ig": "https://www.instagram.com/reel/Dhdp7jTT3Bi/"
+},
+"WINMAC": {
+"yt": "https://youtube.com/shorts/XN-aenc2d34",
+"ig": "https://www.instagram.com/reel/DhdNn5bBoye/",
+"fb": "https://www.facebook.com/reel/4514587292135945"
+},
+"SALARY": {
+"ig": "https://www.instagram.com/reel/DhNMXRvMLg9/",
+"fb": "https://www.facebook.com/reel/1196844672895504"
+},
+"PIVOT": {
+"ig": "https://www.instagram.com/reel/DhOYBAVpEtb/",
+"fb": "https://www.facebook.com/reel/1152787417808242"
+},
+"KHATA": {
+"ig": "https://www.instagram.com/reel/DhOYJ5ep58F/",
+"fb": "https://www.facebook.com/reel/1156131007245178"
+},
+"SALE": {
+"ig": "https://www.instagram.com/reel/DhUjofSvtmc/",
+"fb": "https://www.facebook.com/reel/1712224010603701"
+},
+"TOPPER": {
+"ig": "https://www.instagram.com/reel/DhUjwUqPpOb/",
+"fb": "https://www.facebook.com/reel/1494579019311366"
+},
+"REPORT": {
+"ig": "https://www.instagram.com/reel/DhUj4HBPEeu/",
+"fb": "https://www.facebook.com/reel/2211653006392261"
+}
+};for(const o of D){const x=VX[norm(o.k)];if(x)o.v=Object.assign({},x,o.v||{})}
+const fbIcon='<svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M16.7 15.5l.5-3.5h-3.4V9.8c0-1 .5-1.9 2-1.9h1.5v-3s-1.4-.2-2.7-.2c-2.7 0-4.5 1.6-4.5 4.7V12h-3v3.5h3V24h3.7v-8.5z" fill="#fff"/></svg>';
+const ytIcon='<svg class="lg" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.2 5.8v8.4l7.3-4.2z" fill="#fff"/></svg>';
+const igIcon='<svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6.5" fill="url(#igg)"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="16.4" cy="7.6" r="1.05" fill="#fff"/></svg>';
+const okUrl=u=>/^https:\/\/(www\.)?(youtube\.com|youtu\.be|instagram\.com|facebook\.com)\//.test(u||'');
+const ytId=u=>{const m=String(u).match(/(?:shorts\/|watch\?v=|youtu\.be\/|embed\/)([\w-]{11})/);return m?m[1]:''};
+const canEmbed=!/claude|anthropic/.test(location.hostname);
+/* column E: the same 3 video links as the search card */
+function vcell(r){
+ const v=vids(r.k),cp=r.post||CP[r.id];let yt=v.yt,ig=v.ig,fb=v.fb;
+ if((r.c==='Carousel'||r.c==='PDF')&&cp){yt=cp.yt;ig=cp.ig;fb=cp.fb}
+ if(r.c==='Series'){yt=ig=fb='';for(let i=1;i<=9&&!(yt||ig||fb);i++){yt=v['yt'+i];ig=v['ig'+i];fb=v['fb'+i]}}
+ const a=(u,cls,icon,name)=>okUrl(u)?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" title="${name} par dekho" aria-label="${name} par post dekho">${icon}</a>`:'';
+ const h=a(yt,'yt',ytIcon,'YouTube')+a(ig,'ig',igIcon,'Instagram')+a(fb,'fbk',fbIcon,'Facebook');
+ if(h)return `<div class="mini">${h}</div>`;
+ return '';
+}
+/* a file opens only once its post is live: reel/series = video on any platform, carousel/PDF = carousel post live (or the keyword's reel live) */
+const CL=["12XvWdzCQnj-svHvmF2piM1B7koafAMvU", "1rMHJCC8Ja2R8ZJGMsYNIfwx8zJDpbUm9", "1_3uBJCx_uE0IEUhmDwHt_sDMNeZkrp6X", "1vZYgKyxhtdJ8y5dAGEkEWjNTUvE1HkTb", "1OUTTS0DBW_KTKvydq5Uu4GjJo1m5ZRO9", "1PG9o_DBdYtu9uuZ1HXp0AW5NaAHQyy1X", "1SJNuhb6VF0Cc68s8iBjUuFywdmSTTn2U", "1RtOFt4WOuFVTsEvY2u2ERoisL1fknfXX", "1SuJC4olzJrUJ7ovyhxZR0CBCj7CO9ZlX", "1wXhklZRBYc5ZWoMdebzpbwS_PUbod274", "1WCtaRpvJND9T3_kAmEifESILRXDuPcu-", "1JOc78v7oJjxxKYT25uh-OZq9H_YJfseW", "1FIEn1wFYuRdmOMqSDV_38_ncq4ZWEiMx", "1kRHt5B1iZ2A9dHW-BjqnuDlEtDvQk7YV", "1WMoGM1AW4nfjQe_QsJq2Fsyx_W7HjlOG"];
+const live=r=>{if(r.locked||!r.id)return false;const v=vids(r.k);const ks=Object.keys(v).filter(x=>okUrl(v[x]));if(r.c==='Carousel'||r.c==='PDF')return CL.includes(r.id)||ks.length>0;return r.c==='Series'?ks.some(x=>/^(yt|ig|fb)\d|^pl$/.test(x)):ks.length>0};
+const vids=k=>{const o=D.find(x=>norm(x.k)===norm(k));return (o&&o.v)||{}};
+const CH='https://www.youtube.com/@excelinseconds94.gaurav';
+const SUB=CH+'?sub_confirmation=1';
+const MSG=`<div class="msg"><h4>Mere saath <span class="sf">live practice karo</span></h4><p>Video par click karo ya neeche ka button dabao. Video chalao, saath me practice file kholo aur har step khud karke dekho. Dekhne se zyada, khud karne se Excel yaad rehta hai. Roz bas 60 second do: aaj ek trick, kal ek aur, aur ek mahine me office ka kaam aadhe time me khatam hone lagega. Tum kar sakte ho, shuruaat aaj se karo!</p></div>`;
+function card(cls,pt,h,s,yt,ig,fb,soon,cover){
+ const btn=(okUrl(yt)?`<a class="yt" href="${esc(yt)}" target="_blank" rel="noopener">${ytIcon}YouTube</a>`:'')+(okUrl(ig)?`<a class="ig" href="${esc(ig)}" target="_blank" rel="noopener">${igIcon}Instagram</a>`:'')+(okUrl(fb)?`<a class="fbk" href="${esc(fb)}" target="_blank" rel="noopener">${fbIcon}Facebook</a>`:'');
+ const img=(okUrl(yt)&&ytId(yt))?`<img src="https://i.ytimg.com/vi/${ytId(yt)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:(cover?`<img class="pc" src="${cover}" alt="" loading="lazy" decoding="async">`:'');
+ const go=okUrl(yt)?yt:CH;
+ const cov=`<div class="cov">${pt?`<span class="pt">${esc(pt)}</span>`:''}<b>${esc(h)}</b>${s?`<i>${esc(s)}</i>`:''}${img}<a class="covlink" href="${esc(go)}" target="_blank" rel="noopener" aria-label="YouTube par video dekho"><span class="play${img?'':' corner'}" aria-hidden="true">${ytIcon}</span></a></div>`;
+ const links=btn?`<div class="grp">${btn}</div>`:`<span class="soon">${esc(soon||'Video jald aayega')}</span>`;
+ const subBtn=`<a class="subnow" href="${SUB}" target="_blank" rel="noopener">${ytIcon}Subscribe now for more!</a>`;
+ if(cls==='wide')return `<article class="ep wide">${cov}<div class="side">${MSG}<div class="bt">${links}</div>${subBtn}</div></article>`;
+ return `<article class="ep ${cls}">${cov}<div class="bt">${links}</div></article>`;
+}
+function related(k){
+ const others=D.filter(o=>norm(o.k)!==norm(k)&&norm(o.k)!=='NOTES');
+ const pick=[];const seed=norm(k).length;for(let i=0;i<others.length&&pick.length<6;i++){const o=others[(i*7+seed)%others.length];if(!pick.includes(o))pick.push(o)}
+ return `<div class="rel"><span>Aur seekho:</span>${pick.map(o=>`<button type="button" data-k="${esc(o.k)}">${esc(o.k)}</button>`).join('')}</div>`;
+}
+function media(k){
+ const box=$('series');
+ if(!k){box.innerHTML='';return}
+ const s=S[norm(k)],v=vids(k),o=D.find(x=>norm(x.k)===norm(k));
+ let html='';
+ if(s){
+  html=`<section class="ser"><h3>${esc(s.title.split("|")[0])}<span class="sf">${esc(s.title.split("|")[1]||"")}</span></h3>${MSG}<div class="eps">${s.parts.map((p,i)=>card('',`PART ${i+1}/${s.parts.length}`,p.h,p.s,v['yt'+(i+1)],v['ig'+(i+1)],v['fb'+(i+1)],p.d)).join('')}</div>${okUrl(v.pl)?`<a class="pl" href="${esc(v.pl)}" target="_blank" rel="noopener">${ytIcon}Poori series YouTube par</a>`:''}${related(k)}</section>`;
+ }else if(okUrl(v.yt)||okUrl(v.ig)||okUrl(v.fb)){
+  html=`<section class="ser one"><h3>Is file ka <span class="sf">video</span></h3><div class="eps">${card('wide',k,o.files[0].t,'',v.yt,v.ig,v.fb,'',VC[norm(k)])}</div>${related(k)}</section>`;
+ }else if(o){html=`<section class="ser one"><h3>Aur seekhna <span class="sf">hai?</span></h3>${related(k)}</section>`}
+ box.innerHTML=html;
+}
+
+const ic='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>';
+function draw(){
+ const n=norm(q.value);
+ let list=R.filter(r=>!type||r.c===type);
+ let exact=false;
+ if(n){
+  const ex=list.filter(r=>norm(r.k)===n);
+  if(ex.length){list=ex;exact=true}else list=list.filter(r=>norm(r.k).includes(n)||norm(r.t).includes(n));
+ }
+ media(exact&&list.length?list[0].k:'');
+ nb.textContent=n?(list.length?'A'+(R.indexOf(list[0])+2):'#N/A'):'A1';
+ cnt.textContent=list.length;
+ st.textContent=!n?'Ready':list.length?(exact?'Mil gayi! Download dabao':'Ye milte julte keywords mile'):'Keyword nahi mila';
+ rows.innerHTML=list.length?list.map(r=>`<tr${n?' class="hit"':''}><td class="rn">${R.indexOf(r)+2}</td><td class="k">${esc(r.k)}</td><td class="t">${esc(r.t)}</td><td class="tc"><span class="ty ${esc(r.c)}">${esc(r.c)}</span></td><td class="dc">${live(r)?`<a class="dl" href="#" data-id="${esc(r.id)}" rel="nofollow">${ic}Download</a>`:`<span class="dl off" aria-disabled="true" title="Video live hone par file khulegi">${ic}Coming soon!!!</span>`}</td><td class="vc">${vcell(r)}</td></tr>`).join('')
+  :`<tr class="empty"><td colspan="6"><b>#N/A</b>: "${esc(q.value)}" abhi list me nahi hai. Spelling check karo. Post abhi aayi hai to thodi der me file yahan aa jayegi.</td></tr>`;
+}
+q.addEventListener('input',draw);
+$('sf').addEventListener('submit',e=>{e.preventDefault();draw();q.blur();$('sht').scrollIntoView({behavior:'smooth',block:'start'});if(q.value)history.replaceState(null,'','#'+slug(q.value.trim().toUpperCase()))});
+$('series').addEventListener('click',e=>{const b=e.target.closest('.rel button');if(!b)return;q.value=b.dataset.k;draw();$('sht').scrollIntoView({behavior:'smooth',block:'start'})});
+rows.addEventListener('click',e=>{const k=e.target.closest('td.k');if(!k)return;q.value=k.textContent;draw()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;type=b.dataset.t;for(const x of $('tabs').children)x.setAttribute('aria-pressed',x===b);draw()});
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1)).replace(/-/g,' ').trim();if(h){q.value=h.toUpperCase();draw();$('sht').scrollIntoView({block:'start'})}else draw()}
+addEventListener('hashchange',fromHash);fromHash();
+for(const id of['ig','wa','pk'])$(id).addEventListener('click',e=>e.preventDefault());
+
+/* live feed: set LIVE_URL to the Apps Script web app URL when the page goes live */
+const LIVE_URL='https://script.google.com/macros/s/AKfycbys8RcVDYWjez5j-01AvPNKjw3ehqR9grciTKkRIPFmAwk8oDwYp7xeMV2R4lkNzJwgYQ/exec';
+/* download through the page script: the file comes from the script, Drive is never opened */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.dl[data-id]');if(!a)return;e.preventDefault();if(a.dataset.busy)return;
+ if(IAB){const n=document.getElementById('iab');if(n){n.hidden=false;n.scrollIntoView({behavior:'smooth',block:'center'})}}
+ a.dataset.busy=1;const h=a.innerHTML;a.innerHTML=ic+'Download ho rahi hai...';
+ fetch(LIVE_URL+'?f='+encodeURIComponent(a.dataset.id)).then(r=>r.json()).then(j=>{if(!j.b)throw 0;const s=atob(j.b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([u],{type:j.m||'application/octet-stream'})),x=document.createElement('a');x.href=url;x.download=j.n||'practice-file';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);a.innerHTML=h})
+ .catch(()=>{a.innerHTML=ic+'Phir try karo';setTimeout(()=>{a.innerHTML=h},3000)}).finally(()=>{delete a.dataset.busy})});
+if(LIVE_URL&&canEmbed){fetch(LIVE_URL).then(r=>r.json()).then(j=>{if(Array.isArray(j.files)&&j.files.length){D.length=0;j.files.forEach(o=>D.push(o))}const V=j.videos||{};for(const o of D){const x=Object.assign({},VX[norm(o.k)]||{},V[norm(o.k)]||{});o.v=Object.assign(x,o.v||{})}R=D.flatMap(o=>o.files.map(f=>({k:o.k,...f})));draw()}).catch(()=>{})}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
