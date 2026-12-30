@@ -586,19 +586,21 @@ const CL=["12XvWdzCQnj-svHvmF2piM1B7koafAMvU", "1rMHJCC8Ja2R8ZJGMsYNIfwx8zJDpbUm
 const live=r=>{if(r.locked||!r.id)return false;const v=vids(r.k);const ks=Object.keys(v).filter(x=>okUrl(v[x]));if(r.c==='Carousel'||r.c==='PDF')return CL.includes(r.id)||ks.length>0;return r.c==='Series'?ks.some(x=>/^(yt|ig|fb)\d|^pl$/.test(x)):ks.length>0};
 const vids=k=>{const o=D.find(x=>norm(x.k)===norm(k));return (o&&o.v)||{}};
 /* bonus reels: same keyword and practice file, a different style. Shown as extra cards under the main video. */
-const EXTRA={SEARCH:[{h:'Bonus reel: naya style, wahi trick',ig:'https://www.instagram.com/reel/DhlE6-2s_Mr/',cover:'cover-search-bonus.webp'}]};
-const extraCards=k=>(EXTRA[norm(k)]||[]).map(x=>card('','BONUS',x.h,'',x.yt,x.ig,x.fb,'',x.cover)).join('');
+const EXTRA={SEARCH:[{h:'Wahi trick, naya andaaz',ig:'https://www.instagram.com/reel/DhlE6-2s_Mr/',cover:'cover-search-bonus.webp'}]};
+/* every bonus card gets this text unless it brings its own msg, so no bonus card is ever blank */
+const BONUS_MSG=`<div class="msg"><h4>Ek baar aur, <span class="sf">naye andaaz me</span></h4><p>Ye wahi trick hai, bas is baar naye style me. Upar wala video dekh liya? To ye bhi dekho. Practice file wahi hai: use kholo aur mere saath ek baar phir har step khud karke dekho. Do baar karoge to ye formula hamesha yaad rahega.</p></div>`;
+const extraCards=k=>(EXTRA[norm(k)]||[]).map(x=>card('wide','BONUS',x.h,'',x.yt,x.ig,x.fb,'',x.cover,x.msg||BONUS_MSG,x.yt||x.ig||x.fb)).join('');
 const CH='https://www.youtube.com/@excelinseconds94.gaurav';
 const SUB=CH+'?sub_confirmation=1';
 const MSG=`<div class="msg"><h4>Mere saath <span class="sf">live practice karo</span></h4><p>Video par click karo ya neeche ka button dabao. Video chalao, saath me practice file kholo aur har step khud karke dekho. Dekhne se zyada, khud karne se Excel yaad rehta hai. Roz bas 60 second do: aaj ek trick, kal ek aur, aur ek mahine me office ka kaam aadhe time me khatam hone lagega. Tum kar sakte ho, shuruaat aaj se karo!</p></div>`;
-function card(cls,pt,h,s,yt,ig,fb,soon,cover){
+function card(cls,pt,h,s,yt,ig,fb,soon,cover,msg,link){
  const btn=(okUrl(yt)?`<a class="yt" href="${esc(yt)}" target="_blank" rel="noopener">${ytIcon}YouTube</a>`:'')+(okUrl(ig)?`<a class="ig" href="${esc(ig)}" target="_blank" rel="noopener">${igIcon}Instagram</a>`:'')+(okUrl(fb)?`<a class="fbk" href="${esc(fb)}" target="_blank" rel="noopener">${fbIcon}Facebook</a>`:'');
  const img=(okUrl(yt)&&ytId(yt))?`<img src="https://i.ytimg.com/vi/${ytId(yt)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:(cover?`<img class="pc" src="${cover}" alt="" loading="lazy" decoding="async">`:'');
- const go=okUrl(yt)?yt:CH;
+ const go=okUrl(link)?link:(okUrl(yt)?yt:CH);
  const cov=`<div class="cov">${pt?`<span class="pt">${esc(pt)}</span>`:''}<b>${esc(h)}</b>${s?`<i>${esc(s)}</i>`:''}${img}<a class="covlink" href="${esc(go)}" target="_blank" rel="noopener" aria-label="YouTube par video dekho"><span class="play${img?'':' corner'}" aria-hidden="true">${ytIcon}</span></a></div>`;
  const links=btn?`<div class="grp">${btn}</div>`:`<span class="soon">${esc(soon||'Video jald aayega')}</span>`;
  const subBtn=`<a class="subnow" href="${SUB}" target="_blank" rel="noopener">${ytIcon}Subscribe now for more!</a>`;
- if(cls==='wide')return `<article class="ep wide">${cov}<div class="side">${MSG}<div class="bt">${links}</div>${subBtn}</div></article>`;
+ if(cls==='wide')return `<article class="ep wide">${cov}<div class="side">${msg||MSG}<div class="bt">${links}</div>${subBtn}</div></article>`;
  return `<article class="ep ${cls}">${cov}<div class="bt">${links}</div></article>`;
 }
 function related(k){
@@ -614,7 +616,8 @@ function media(k){
  if(s){
   html=`<section class="ser"><h3>${esc(s.title.split("|")[0])}<span class="sf">${esc(s.title.split("|")[1]||"")}</span></h3>${MSG}<div class="eps">${s.parts.map((p,i)=>card('',`PART ${i+1}/${s.parts.length}`,p.h,p.s,v['yt'+(i+1)],v['ig'+(i+1)],v['fb'+(i+1)],p.d)).join('')}</div>${okUrl(v.pl)?`<a class="pl" href="${esc(v.pl)}" target="_blank" rel="noopener">${ytIcon}Poori series YouTube par</a>`:''}${related(k)}</section>`;
  }else if(okUrl(v.yt)||okUrl(v.ig)||okUrl(v.fb)){
-  html=`<section class="ser one"><h3>Is file ka <span class="sf">video</span></h3><div class="eps">${card('wide',k,o.files[0].t,'',v.yt,v.ig,v.fb,'',VC[norm(k)])}${extraCards(k)}</div>${related(k)}</section>`;
+  const nx=(EXTRA[norm(k)]||[]).length;
+  html=`<section class="ser one"><h3>${nx?`Is file ke <span class="sf">${nx+1} video</span>`:`Is file ka <span class="sf">video</span>`}</h3><div class="eps">${card('wide',k,o.files[0].t,'',v.yt,v.ig,v.fb,'',VC[norm(k)])}${extraCards(k)}</div>${related(k)}</section>`;
  }else if(o){html=`<section class="ser one"><h3>Aur seekhna <span class="sf">hai?</span></h3>${related(k)}</section>`}
  box.innerHTML=html;
 }
