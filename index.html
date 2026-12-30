@@ -120,10 +120,10 @@ tr.hit td.k{box-shadow:inset 3px 0 0 var(--g3)}
 .up .rl{font:600 12px Inter;color:var(--mut)}
 .rb{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .rb a,.rb button{font:700 12px Inter;border:2px solid #d6e3db;background:#fff;color:#0f1f17;border-radius:999px;padding:7px 12px;text-decoration:none;cursor:pointer}
-.fol{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:14px 0 4px;font:700 13px Inter;color:var(--mut)}
-.fol a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:800 13px Inter;border-radius:999px;padding:8px 14px;color:#fff}
-.fol a .lg{width:20px;height:auto}
-.fol .fy{background:#e11d1d}.fol .fi{background:#c13584}
+.ctaf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:14px 0 4px;font:700 13px Inter;color:var(--mut)}
+.ctaf a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:800 13px Inter;border-radius:999px;padding:8px 14px;color:#fff}
+.ctaf a .lg{width:20px;height:auto}
+.ctaf .fy{background:#e11d1d}.ctaf .fi{background:#c13584}
 .h3b{margin-top:18px!important}
 .morep{text-align:center;font:600 13px Inter;color:var(--mut);margin:8px 0 0}
 .soon{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;border-radius:10px;background:var(--hd);color:var(--mut);font-weight:600;font-size:13px;text-align:center;padding:0 6px}
@@ -618,7 +618,7 @@ function upcoming(k,title,at){
  const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Excel in Seconds: '+title)+'&dates='+calTime(t)+'/'+calTime(t+15*60000)+'&details='+encodeURIComponent(remDetails(k))+'&ctz=Asia/Kolkata';
  return `<div class="up"><span class="when">${esc(whenText(at))}</span><span class="rl">Reminder lagao:</span><div class="rb"><a class="gc" href="${esc(g)}" target="_blank" rel="noopener">Google Calendar</a>${IAB?'':`<button type="button" class="ics" data-k="${esc(k)}" data-t="${esc(title)}" data-at="${esc(at)}">iPhone Calendar</button>`}</div></div>`;
 }
-const FOLLOW=`<div class="fol"><span>Koi video na chhoote:</span><a class="fy" href="${SUB}" target="_blank" rel="noopener">${ytIcon}YouTube par Subscribe karo, phir bell dabao</a><a class="fi" href="${IGP}" target="_blank" rel="noopener">${igIcon}Instagram par Follow karo</a></div>`;
+const FOLLOW=`<div class="ctaf"><span>Koi video na chhoote:</span><a class="fy" href="${SUB}" target="_blank" rel="noopener">${ytIcon}YouTube par Subscribe karo, phir bell dabao</a><a class="fi" href="${IGP}" target="_blank" rel="noopener">${igIcon}Instagram par Follow karo</a></div>`;
 const MSG_SOON=`<div class="msg"><h4>Ye series <span class="sf">jald aa rahi hai</span></h4><p>Har part ki date aur time neeche likha hai. Reminder laga lo, taaki video aate hi tum mere saath practice shuru kar sako. Jis din part aayega, uski practice file bhi isi page par khul jayegi.</p></div>`;
 const MSG_POST=`<div class="msg"><h4>Mere saath <span class="sf">live practice karo</span></h4><p>Post kholo aur slides ek ek karke dekho. Saath me practice file kholo aur har step khud karke dekho, tabhi formula yaad rahega. Roz ek nayi trick aati hai, follow kar lo taaki agli post chhoote nahi.</p></div>`;
 const pv=u=>/instagram\.com/.test(u)?['Instagram',igIcon]:/facebook\.com/.test(u)?['Facebook',fbIcon]:['YouTube',ytIcon];
