@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website report (live)</title><meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1714);--ink:light-dark(#14201c,#e8efe9);--mute:light-dark(#5b6b65,#9fb0a8);--line:light-dark(#e3e8e5,#26332e);--card:light-dark(#f4f7f5,#17221e);--hero:#00463c;--lime:#e6f5c8;--g:#3fae7a;--g0:light-dark(#eef5f0,#1b2a24);--yt:#e62117;--ig:#d6249f;--fb:#1877f2}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{background:var(--hero);color:#fff;padding:22px 0}header h1{font-size:clamp(26px,5vw,40px)}header p{color:var(--lime);margin:8px 0 0;font-size:15px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14px;color:var(--lime)}
+.bar button,.bar select{min-height:42px;border:0;border-radius:10px;background:var(--lime);color:var(--hero);font:600 15px Inter;padding:0 14px;cursor:pointer}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.fig{background:rgba(255,255,255,.09);border-radius:10px;padding:10px 12px}.fig b{display:block;font:700 26px/1.1 "Inter Tight";color:#fff}.fig span{font-size:13px;color:var(--lime)}
+section{padding:22px 0 4px}h2{font-size:clamp(20px,3.2vw,26px);margin-bottom:4px}.sub{color:var(--mute);margin:0 0 12px;font-size:14px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.dow{font-size:12px;color:var(--mute);text-align:center;font-weight:600}
+.day{background:var(--card);border:2px solid transparent;border-radius:10px;min-height:74px;padding:6px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:2px}
+.day.e{background:transparent;cursor:default}.day .n{font-size:12px;color:var(--mute);font-weight:600}.day .v{font:700 18px "Inter Tight"}.day .d{font-size:11px;color:var(--mute)}
+.day.sel{border-color:var(--g)}.day.today .n{color:var(--g)}
+.l1{background:color-mix(in srgb,var(--g) 18%,var(--card))}.l2{background:color-mix(in srgb,var(--g) 36%,var(--card))}.l3{background:color-mix(in srgb,var(--g) 60%,var(--card))}
+.box{background:var(--card);border-radius:12px;padding:14px;margin-top:10px}.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}.row:last-child{border:0}
+.row b{font-variant-numeric:tabular-nums}.k{font-weight:600}.mute{color:var(--mute)}
+.taps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tap{border-radius:10px;padding:10px;color:#fff}.tap b{display:block;font:700 24px "Inter Tight"}.tap span{font-size:12px;opacity:.9}
+.yt{background:var(--yt)}.ig{background:var(--ig)}.fb{background:var(--fb)}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+footer{color:var(--mute);font-size:13px;padding:24px 0 40px}
+</style></head><body>
+<header><div class="wrap"><h1>Website report</h1><p>excelinseconds.digitalsathiindia.com par kitne log aaye, kya download hua, aur kitno ne follow button dabaya. Sirf aapke liye.</p>
+<div class="bar"><select id="mo"></select><button id="rf">Refresh</button><span id="up"></span></div>
+<div class="figs" id="figs"></div></div></header>
+<main class="wrap">
+<section><h2>Calendar</h2><p class="sub">Har din me upar visits, neeche downloads. Din par tap karo to us din ki poori detail neeche khulegi.</p>
+<div class="cal" id="cal"></div></section>
+<section><h2 id="dh">Din ki detail</h2><p class="sub" id="ds"></p><div class="grid2"><div><div class="taps" id="dt"></div><div class="box" id="dx"></div></div><div class="box" id="df"></div></div></section>
+<section><h2>Sabse zyada download (is mahine)</h2><p class="sub">File ka keyword aur naam.</p><div class="box" id="top"></div></section>
+<footer>Ginti me naam, number ya koi pehchaan nahi rakhi jaati. Follow button dabana asli follow nahi hai, asli naye followers Instagram aur YouTube Studio me dikhte hain. 30 Dec ki ginti me Claude ke test bhi jude hain (lagbhag 10 visits, 1 popup).</footer>
+</main>
+<script>
+const API='https://script.google.com/macros/s/AKfycbys8RcVDYWjez5j-01AvPNKjw3ehqR9grciTKkRIPFmAwk8oDwYp7xeMV2R4lkNzJwgYQ/exec';const KEY=new URLSearchParams(location.search).get('k')||'';let S={days:{},names:{}};
+const $=i=>document.getElementById(i),IST=()=>new Date(Date.now()+330*60000).toISOString().slice(0,10).replace(/-/g,'');
+const sum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
+const tp=(t,p)=>Object.entries(t||{}).filter(([k])=>k.startsWith(p+'_')).reduce((a,[,v])=>a+v,0);
+const fmt=s=>{const d=new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6));return d.toLocaleDateString('hi-IN',{day:'numeric',month:'short',weekday:'short'})};
+let sel=IST(),mon=sel.slice(0,6);
+function months(){const ks=new Set(Object.keys(S.days).map(k=>k.slice(0,6)));ks.add(IST().slice(0,6));const a=[...ks].sort().reverse();$('mo').innerHTML=a.map(m=>`<option value="${m}">${new Date(+m.slice(0,4),+m.slice(4)-1,1).toLocaleDateString('hi-IN',{month:'long',year:'numeric'})}</option>`).join('');$('mo').value=mon}
+function draw(){months();const D=S.days,y=+mon.slice(0,4),m=+mon.slice(4)-1,first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+ let V=0,DL=0,P=0,Y=0,I=0,F=0,files={};const mx=Math.max(1,...Object.keys(D).filter(k=>k.startsWith(mon)).map(k=>D[k].v||0));
+ let h=['Ra','So','Ma','Bu','Gu','Sh','Sha'].map(x=>`<div class="dow">${x}</div>`).join('')+'<div class="day e"></div>'.repeat(first);
+ for(let i=1;i<=n;i++){const k=mon+String(i).padStart(2,'0'),o=D[k]||{},v=o.v||0,dl=sum(o.d);V+=v;DL+=dl;P+=(o.t||{}).popup||0;Y+=tp(o.t,'yt');I+=tp(o.t,'ig');F+=tp(o.t,'fb');for(const[id,c]of Object.entries(o.d||{}))files[id]=(files[id]||0)+c;
+  const lv=v?(v/mx>.66?'l3':v/mx>.33?'l2':'l1'):'';h+=`<button class="day ${lv} ${k==sel?'sel':''} ${k==IST()?'today':''}" data-k="${k}"><span class="n">${i}</span><span class="v">${v||''}</span><span class="d">${dl?dl+' download':''}</span></button>`}
+ $('cal').innerHTML=h;$('cal').querySelectorAll('.day[data-k]').forEach(b=>b.onclick=()=>{sel=b.dataset.k;draw()});
+ $('figs').innerHTML=[[V,'visits'],[DL,'downloads'],[P,'popup khula'],[Y+I+F,'follow taps']].map(([b,s])=>`<div class="fig"><b>${b}</b><span>${s} (is mahine)</span></div>`).join('');
+ const t=Object.entries(files).sort((a,b)=>b[1]-a[1]).slice(0,15);$('top').innerHTML=t.length?t.map(([id,c])=>`<div class="row"><span>${(S.names[id]||'Purani file').replace(/^(.*?) \| /,'<span class="k">$1</span> · ')}</span><b>${c}</b></div>`).join(''):'<p class="mute">Abhi koi download nahi.</p>';
+ day()}
+function day(){const o=S.days[sel]||{},t=o.t||{};$('dh').textContent=fmt(sel);
+ $('ds').textContent=`${o.v||0} visits, ${sum(o.d)} downloads, popup ${t.popup||0} baar khula`;
+ $('dt').innerHTML=[['yt','YouTube'],['ig','Instagram'],['fb','Facebook']].map(([p,n])=>`<div class="tap ${p}"><b>${tp(t,p)}</b><span>${n} taps</span></div>`).join('');
+ const pl={pop:'Popup me',band:'Beech wali patti',foot:'Neeche footer'};const rows=[];for(const[p,n]of[['pop'],['band'],['foot']].map(x=>[x[0],pl[x[0]]])){const c=['yt','ig','fb'].reduce((a,q)=>a+(t[q+'_'+p]||0),0);rows.push(`<div class="row"><span>${n}</span><b>${c}</b></div>`)}
+ $('dx').innerHTML='<div class="row"><span class="k">Follow tap kahan se</span><span></span></div>'+rows.join('');
+ const f=Object.entries(o.d||{}).sort((a,b)=>b[1]-a[1]);$('df').innerHTML='<div class="row"><span class="k">Is din ke downloads</span><span></span></div>'+(f.length?f.map(([id,c])=>`<div class="row"><span>${S.names[id]||'Purani file'}</span><b>${c}</b></div>`).join(''):'<p class="mute">Is din koi download nahi.</p>')}
+$('mo').onchange=e=>{mon=e.target.value;sel=mon+'01';draw()};
+function refresh(){$('up').textContent='Update ho raha hai...';fetch(API+'?s='+encodeURIComponent(KEY)).then(r=>r.json()).then(j=>{if(!j.days){$('up').textContent='Link galat hai';return}S=j;draw();$('up').textContent='Abhi update hua '+new Date().toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit'})}).catch(()=>$('up').textContent='Update nahi ho paya')}
+$('rf').onclick=refresh;draw();refresh();setInterval(refresh,60000);
+</script></body></html>
