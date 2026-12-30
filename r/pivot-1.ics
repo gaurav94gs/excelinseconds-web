@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Excel in Seconds//Reminder//HI
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:pivot-1-20270107T150000Z@excelinseconds
+DTSTAMP:20261230T195346Z
+DTSTART:20270107T150000Z
+DTEND:20270107T151500Z
+SUMMARY:Excel in Seconds: Pivot Table se darr? Part 1
+DESCRIPTION:Excel in Seconds par naya video aa gaya. Video dekho aur saa
+ th me practice karo.\nYouTube: https://www.youtube.com/@excelinseconds94
+ .gaurav\nInstagram: https://www.instagram.com/excelinseconds_gaurav/\nPr
+ actice file: https://excelinseconds.digitalsathiindia.com/#PIVOT
+URL:https://excelinseconds.digitalsathiindia.com/#PIVOT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Naya Excel video 15 minute me
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -612,11 +612,11 @@ const whenText=at=>{const t=Date.parse(at);if(isNaN(t))return '';const d=new Dat
 const calTime=t=>new Date(t).toISOString().replace(/[-:]|\.\d{3}/g,'');
 const remDetails=k=>`Excel in Seconds par naya video aa gaya. Video dekho aur saath me practice karo.\nYouTube: ${CH}\nInstagram: ${IGP}\nPractice file: https://excelinseconds.digitalsathiindia.com/#${slug(k)}`;
 /* upcoming part: date + time, and a reminder for the visitor's own calendar */
-function upcoming(k,title,at){
+function upcoming(k,title,at,ics){
  const t=Date.parse(at);if(isNaN(t))return '';
  if(t<=Date.now())return `<div class="up"><span class="when">Video aa gaya hai. Link thodi der me yahan judega.</span></div>`;
  const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Excel in Seconds: '+title)+'&dates='+calTime(t)+'/'+calTime(t+15*60000)+'&details='+encodeURIComponent(remDetails(k))+'&ctz=Asia/Kolkata';
- return `<div class="up"><span class="when">${esc(whenText(at))}</span><span class="rl">Reminder lagao, video se 15 minute pehle phone yaad dilayega:</span><div class="rb"><a class="gc" href="${esc(g)}" target="_blank" rel="noopener">Google Calendar me jodo</a>${IAB?'':`<button type="button" class="ics" data-k="${esc(k)}" data-t="${esc(title)}" data-at="${esc(at)}">Phone calendar me jodo</button>`}</div></div>`;
+ return `<div class="up"><span class="when">${esc(whenText(at))}</span><span class="rl">Reminder lagao, video se 15 minute pehle phone yaad dilayega:</span><div class="rb"><a class="gc" href="${esc(g)}" target="_blank" rel="noopener">Google Calendar me jodo</a>${ics?`<a class="ics" href="${esc(ics)}">iPhone calendar me jodo</a>`:''}</div></div>`;
 }
 const FOLLOW=`<div class="ctaf"><span>Koi video na chhoote:</span><a class="fy" href="${SUB}" target="_blank" rel="noopener">${ytIcon}YouTube par Subscribe karo, phir bell dabao</a><a class="fi" href="${IGP}" target="_blank" rel="noopener">${igIcon}Instagram par Follow karo</a></div>`;
 const MSG_SOON=`<div class="msg"><h4>Ye series <span class="sf">jald aa rahi hai</span></h4><p>Har part ki date aur time neeche likha hai. Reminder laga lo, taaki video aate hi tum mere saath practice shuru kar sako. Jis din part aayega, uski practice file bhi isi page par khul jayegi.</p></div>`;
@@ -651,7 +651,7 @@ function media(k){
  if(s){
   const parts=s.parts.map((p,i)=>({p,yt:v['yt'+(i+1)],ig:v['ig'+(i+1)],fb:v['fb'+(i+1)]}));
   const anyLive=parts.some(has);
-  const cards=parts.map((x,i)=>card('',`PART ${i+1}/${parts.length}`,x.p.h,x.p.s,x.yt,x.ig,x.fb,x.p.d,null,null,'',x.p.at?upcoming(k,`${s.title.split('|')[0]} Part ${i+1}`,x.p.at):'')).join('');
+  const cards=parts.map((x,i)=>card('',`PART ${i+1}/${parts.length}`,x.p.h,x.p.s,x.yt,x.ig,x.fb,x.p.d,null,null,'',x.p.at?upcoming(k,`${s.title.split('|')[0]} Part ${i+1}`,x.p.at,`r/${norm(k).toLowerCase()}-${i+1}.ics`):'')).join('');
   const other=(has(v)?card('','REEL',reelT,'',v.yt,v.ig,v.fb,'',VC[norm(k)]):'')+postCards(posts);
   html=`<section class="ser"><h3>${esc(s.title.split("|")[0])}<span class="sf">${esc(s.title.split("|")[1]||"")}</span></h3>${anyLive?MSG:MSG_SOON}<div class="eps">${cards}</div>${okUrl(v.pl)?`<a class="pl" href="${esc(v.pl)}" target="_blank" rel="noopener">${ytIcon}Poori series YouTube par</a>`:''}${FOLLOW}${other?`<h3 class="h3b">Is topic ki <span class="sf">aur videos</span></h3><div class="eps">${other}</div>`:''}${related(k)}</section>`;
  }else if(has(v)){
@@ -679,10 +679,6 @@ function draw(){
  rows.innerHTML=list.length?list.map(r=>`<tr${n?' class="hit"':''}><td class="rn">${R.indexOf(r)+2}</td><td class="k">${esc(r.k)}</td><td class="t">${esc(r.t)}</td><td class="tc"><span class="ty ${esc(r.c)}">${esc(r.c)}</span></td><td class="dc">${live(r)?`<a class="dl" href="#" data-id="${esc(r.id)}" rel="nofollow">${ic}Download</a>`:`<span class="dl off" aria-disabled="true" title="Video live hone par file khulegi">${ic}Coming soon!!!</span>`}</td><td class="vc">${vcell(r)}</td></tr>`).join('')
   :`<tr class="empty"><td colspan="6"><b>#N/A</b>: "${esc(q.value)}" abhi list me nahi hai. Spelling check karo. Post abhi aayi hai to thodi der me file yahan aa jayegi.</td></tr>`;
 }
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button.ics');if(!b)return;const t=Date.parse(b.dataset.at);if(isNaN(t))return;
- const f=x=>new Date(x).toISOString().replace(/[-:]|\.\d{3}/g,''),d=remDetails(b.dataset.k).replace(/\n/g,'\\n');
- const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Excel in Seconds//Reminder//HI','BEGIN:VEVENT','UID:'+t+'-'+norm(b.dataset.k)+'@excelinseconds','DTSTAMP:'+f(Date.now()),'DTSTART:'+f(t),'DTEND:'+f(t+15*60000),'SUMMARY:Excel in Seconds: '+b.dataset.t,'DESCRIPTION:'+d,'URL:https://excelinseconds.digitalsathiindia.com/#'+slug(b.dataset.k),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Naya Excel video 15 minute me','TRIGGER:-PT15M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
- const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='excel-in-seconds-reminder.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);b.textContent='Ab Add dabao, reminder lag jayega';});
 q.addEventListener('input',draw);
 $('sf').addEventListener('submit',e=>{e.preventDefault();draw();q.blur();$('sht').scrollIntoView({behavior:'smooth',block:'start'});if(q.value)history.replaceState(null,'','#'+slug(q.value.trim().toUpperCase()))});
 $('series').addEventListener('click',e=>{const b=e.target.closest('.rel button');if(!b)return;q.value=b.dataset.k;draw();$('sht').scrollIntoView({behavior:'smooth',block:'start'})});
