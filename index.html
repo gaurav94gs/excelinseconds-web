@@ -115,7 +115,18 @@ tr.hit td.k{box-shadow:inset 3px 0 0 var(--g3)}
 .ep .grp a+a{border-left:1px solid #e3ece6}
 .ep .grp a:hover{background:#f1f7f3}
 .ep .grp svg{height:24px;width:auto}
-.ep .soon{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;border-radius:10px;background:var(--hd);color:var(--mut);font-weight:600;font-size:13px;text-align:center;padding:0 6px}
+.ep .up{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;text-align:center}
+.up .when{font:800 14px Inter;color:var(--ink);background:var(--hd);border-radius:10px;padding:8px 10px;width:100%}
+.up .rl{font:600 12px Inter;color:var(--mut)}
+.rb{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.rb a,.rb button{font:700 12px Inter;border:2px solid #d6e3db;background:#fff;color:#0f1f17;border-radius:999px;padding:7px 12px;text-decoration:none;cursor:pointer}
+.fol{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:14px 0 4px;font:700 13px Inter;color:var(--mut)}
+.fol a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:800 13px Inter;border-radius:999px;padding:8px 14px;color:#fff}
+.fol a .lg{width:20px;height:auto}
+.fol .fy{background:#e11d1d}.fol .fi{background:#c13584}
+.h3b{margin-top:18px!important}
+.morep{text-align:center;font:600 13px Inter;color:var(--mut);margin:8px 0 0}
+.soon{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;border-radius:10px;background:var(--hd);color:var(--mut);font-weight:600;font-size:13px;text-align:center;padding:0 6px}
 .ser.one .eps{grid-template-columns:minmax(0,1fr)}
 .ep.wide{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:stretch}
 
@@ -379,8 +390,8 @@ const $=i=>document.getElementById(i);
 const q=$('q'),rows=$('rows'),nb=$('nb'),st=$('st'),cnt=$('cnt');
 let type='';
 
-const S={"XLOOKUP": {"title": "XLOOKUP se darr?|3 part series", "parts": [{"h": "XLOOKUP se darr lagta hai?", "s": "Bas 3 sawaal", "d": "Jald aa raha hai: 4 Jan"}, {"h": "XLOOKUP dikhta hi nahi?", "s": "INDEX + MATCH", "d": "Jald aa raha hai: 5 Jan"}, {"h": "MacBook pe Excel?", "s": "Cmd + T", "d": "Jald aa raha hai: 6 Jan"}]}, "PIVOT": {"title": "Pivot Table se darr?|3 part series", "parts": [{"h": "Pivot Table se darr lagta hai?", "s": "Bas 3 click", "d": "Jald aa raha hai: 7 Jan"}, {"h": "Naya data pivot me nahi aaya?", "s": "Table + Refresh", "d": "Jald aa raha hai: 8 Jan"}, {"h": "Boss ko dashboard chahiye?", "s": "Pivot + Slicer", "d": "Jald aa raha hai: 9 Jan"}]}, "PERCENT": {"title": "Percentage aur GST|3 part series", "parts": [{"h": "Percentage formula yaad nahi?", "s": "x100 mat karo", "d": "Jald aa raha hai: 10 Jan"}, {"h": "#DIV/0! aa gaya?", "s": "Bas ek $", "d": "Jald aa raha hai: 11 Jan"}, {"h": "GST me 18% minus? Galat!", "s": "Divide karo", "d": "Jald aa raha hai: 12 Jan"}]}};
-const VC={"SEARCH": "cover-search.webp", "OLD": "cover-old.webp", "SLICER": "cover-slicer.webp", "HIGHLIGHT": "cover-highlight.webp", "PIVOT": "cover-pivot.webp", "KHATA": "cover-khata.webp", "SALE": "cover-sale.webp", "TOPPER": "cover-topper.webp", "REPORT": "cover-report.webp"};
+const S={"XLOOKUP": {"title": "XLOOKUP se darr?|3 part series", "parts": [{"h": "XLOOKUP se darr lagta hai?", "s": "Bas 3 sawaal", "d": "Jald aa raha hai: 4 Jan", "at": "2027-01-04T20:30:00+05:30"}, {"h": "XLOOKUP dikhta hi nahi?", "s": "INDEX + MATCH", "d": "Jald aa raha hai: 5 Jan", "at": "2027-01-05T20:30:00+05:30"}, {"h": "MacBook pe Excel?", "s": "Cmd + T", "d": "Jald aa raha hai: 6 Jan", "at": "2027-01-06T20:30:00+05:30"}]}, "PIVOT": {"title": "Pivot Table se darr?|3 part series", "parts": [{"h": "Pivot Table se darr lagta hai?", "s": "Bas 3 click", "d": "Jald aa raha hai: 7 Jan", "at": "2027-01-07T20:30:00+05:30"}, {"h": "Naya data pivot me nahi aaya?", "s": "Table + Refresh", "d": "Jald aa raha hai: 8 Jan", "at": "2027-01-08T20:30:00+05:30"}, {"h": "Boss ko dashboard chahiye?", "s": "Pivot + Slicer", "d": "Jald aa raha hai: 9 Jan", "at": "2027-01-09T20:30:00+05:30"}]}, "PERCENT": {"title": "Percentage aur GST|3 part series", "parts": [{"h": "Percentage formula yaad nahi?", "s": "x100 mat karo", "d": "Jald aa raha hai: 10 Jan", "at": "2027-01-10T20:30:00+05:30"}, {"h": "#DIV/0! aa gaya?", "s": "Bas ek $", "d": "Jald aa raha hai: 11 Jan", "at": "2027-01-11T20:30:00+05:30"}, {"h": "GST me 18% minus? Galat!", "s": "Divide karo", "d": "Jald aa raha hai: 12 Jan", "at": "2027-01-12T20:30:00+05:30"}]}};
+const VC={"SEARCH": "cover-search.webp", "OLD": "cover-old.webp", "SLICER": "cover-slicer.webp", "HIGHLIGHT": "cover-highlight.webp", "PIVOT": "cover-pivot.webp", "KHATA": "cover-khata.webp", "SALE": "cover-sale.webp", "TOPPER": "cover-topper.webp", "REPORT": "cover-report.webp", "SUMMARY": "cover-summary.webp", "PROFILE": "cover-profile.webp", "SALARY": "cover-salary.webp", "SORT": "cover-sort.webp", "SHEETS": "cover-sheets.webp", "FOLDER": "cover-folder.webp", "CHART": "cover-chart.webp"};
 const CP={
 "1SuJC4olzJrUJ7ovyhxZR0CBCj7CO9ZlX": {
 "ig": "https://www.instagram.com/p/DhVnva_E4zQ/",
@@ -583,22 +594,40 @@ function vcell(r){
 }
 /* a file opens only once its post is live: reel/series = video on any platform, carousel/PDF = carousel post live (or the keyword's reel live) */
 const CL=["12XvWdzCQnj-svHvmF2piM1B7koafAMvU", "1rMHJCC8Ja2R8ZJGMsYNIfwx8zJDpbUm9", "1_3uBJCx_uE0IEUhmDwHt_sDMNeZkrp6X", "1vZYgKyxhtdJ8y5dAGEkEWjNTUvE1HkTb", "1OUTTS0DBW_KTKvydq5Uu4GjJo1m5ZRO9", "1PG9o_DBdYtu9uuZ1HXp0AW5NaAHQyy1X", "1SJNuhb6VF0Cc68s8iBjUuFywdmSTTn2U", "1RtOFt4WOuFVTsEvY2u2ERoisL1fknfXX", "1SuJC4olzJrUJ7ovyhxZR0CBCj7CO9ZlX", "1wXhklZRBYc5ZWoMdebzpbwS_PUbod274", "1WCtaRpvJND9T3_kAmEifESILRXDuPcu-", "1JOc78v7oJjxxKYT25uh-OZq9H_YJfseW", "1FIEn1wFYuRdmOMqSDV_38_ncq4ZWEiMx", "1kRHt5B1iZ2A9dHW-BjqnuDlEtDvQk7YV", "1WMoGM1AW4nfjQe_QsJq2Fsyx_W7HjlOG"];
-const live=r=>{if(r.locked||!r.id)return false;const v=vids(r.k);const ks=Object.keys(v).filter(x=>okUrl(v[x]));if(r.c==='Carousel'||r.c==='PDF')return CL.includes(r.id)||ks.length>0;return r.c==='Series'?ks.some(x=>/^(yt|ig|fb)\d|^pl$/.test(x)):ks.length>0};
+const live=r=>{if(r.locked||!r.id)return false;const v=vids(r.k);const ks=Object.keys(v).filter(x=>okUrl(v[x]));if(r.c==='Carousel'||r.c==='PDF'){const cp=r.post||CP[r.id]||{};return CL.includes(r.id)||ks.length>0||['yt','ig','fb'].some(x=>okUrl(cp[x]))}return r.c==='Series'?ks.some(x=>/^(yt|ig|fb)\d|^pl$/.test(x)):ks.length>0};
 const vids=k=>{const o=D.find(x=>norm(x.k)===norm(k));return (o&&o.v)||{}};
 /* bonus reels: same keyword and practice file, a different style. Shown as extra cards under the main video. */
 const EXTRA={SEARCH:[{h:'Wahi trick, naya andaaz',ig:'https://www.instagram.com/reel/DhlE6-2s_Mr/',cover:'cover-search-bonus.webp'}]};
 /* every bonus card gets this text unless it brings its own msg, so no bonus card is ever blank */
 const BONUS_MSG=`<div class="msg"><h4>Ek baar aur, <span class="sf">naye andaaz me</span></h4><p>Ye wahi trick hai, bas is baar naye style me. Upar wala video dekh liya? To ye bhi dekho. Practice file wahi hai: use kholo aur mere saath ek baar phir har step khud karke dekho. Do baar karoge to ye formula hamesha yaad rahega.</p></div>`;
-const extraCards=k=>(EXTRA[norm(k)]||[]).map(x=>card('wide','BONUS',x.h,'',x.yt,x.ig,x.fb,'',x.cover,x.msg||BONUS_MSG,x.yt||x.ig||x.fb)).join('');
+const extraList=k=>{const seen={},out=[];[...(EXTRA[norm(k)]||[]),...((vids(k).bonus)||[])].forEach(x=>{const id=x.ig||x.yt||x.fb;if(!id||seen[id])return;seen[id]=1;out.push(x)});return out};
+const extraCards=k=>extraList(k).map(x=>card('wide','BONUS',x.h||'Wahi trick, naya andaaz','',x.yt,x.ig,x.fb,'',x.cover,x.msg||BONUS_MSG,x.yt||x.ig||x.fb)).join('');
 const CH='https://www.youtube.com/@excelinseconds94.gaurav';
 const SUB=CH+'?sub_confirmation=1';
 const MSG=`<div class="msg"><h4>Mere saath <span class="sf">live practice karo</span></h4><p>Video par click karo ya neeche ka button dabao. Video chalao, saath me practice file kholo aur har step khud karke dekho. Dekhne se zyada, khud karne se Excel yaad rehta hai. Roz bas 60 second do: aaj ek trick, kal ek aur, aur ek mahine me office ka kaam aadhe time me khatam hone lagega. Tum kar sakte ho, shuruaat aaj se karo!</p></div>`;
-function card(cls,pt,h,s,yt,ig,fb,soon,cover,msg,link){
+const IGP='https://www.instagram.com/excelinseconds_gaurav/';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WD=['Ravivaar','Somvaar','Mangalvaar','Budhvaar','Guruvaar','Shukravaar','Shanivaar'];
+/* "4 Jan, Somvaar, raat 8:30 baje" in IST, whatever the visitor's phone time zone */
+const whenText=at=>{const t=Date.parse(at);if(isNaN(t))return '';const d=new Date(t+330*60000),H=d.getUTCHours(),M=d.getUTCMinutes(),h=H%12||12,ap=H<12?'subah':H<16?'dopahar':H<19?'shaam':'raat';return `${d.getUTCDate()} ${MON[d.getUTCMonth()]}, ${WD[d.getUTCDay()]}, ${ap} ${h}${M?':'+String(M).padStart(2,'0'):''} baje`};
+const calTime=t=>new Date(t).toISOString().replace(/[-:]|\.\d{3}/g,'');
+const remDetails=k=>`Excel in Seconds par naya video aa gaya. Video dekho aur saath me practice karo.\nYouTube: ${CH}\nInstagram: ${IGP}\nPractice file: https://excelinseconds.digitalsathiindia.com/#${slug(k)}`;
+/* upcoming part: date + time, and a reminder for the visitor's own calendar */
+function upcoming(k,title,at){
+ const t=Date.parse(at);if(isNaN(t))return '';
+ if(t<=Date.now())return `<div class="up"><span class="when">Video aa gaya hai. Link thodi der me yahan judega.</span></div>`;
+ const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Excel in Seconds: '+title)+'&dates='+calTime(t)+'/'+calTime(t+15*60000)+'&details='+encodeURIComponent(remDetails(k))+'&ctz=Asia/Kolkata';
+ return `<div class="up"><span class="when">${esc(whenText(at))}</span><span class="rl">Reminder lagao:</span><div class="rb"><a class="gc" href="${esc(g)}" target="_blank" rel="noopener">Google Calendar</a>${IAB?'':`<button type="button" class="ics" data-k="${esc(k)}" data-t="${esc(title)}" data-at="${esc(at)}">iPhone Calendar</button>`}</div></div>`;
+}
+const FOLLOW=`<div class="fol"><span>Koi video na chhoote:</span><a class="fy" href="${SUB}" target="_blank" rel="noopener">${ytIcon}YouTube par Subscribe karo, phir bell dabao</a><a class="fi" href="${IGP}" target="_blank" rel="noopener">${igIcon}Instagram par Follow karo</a></div>`;
+const MSG_SOON=`<div class="msg"><h4>Ye series <span class="sf">jald aa rahi hai</span></h4><p>Har part ki date aur time neeche likha hai. Reminder laga lo, taaki video aate hi tum mere saath practice shuru kar sako. Jis din part aayega, uski practice file bhi isi page par khul jayegi.</p></div>`;
+const MSG_POST=`<div class="msg"><h4>Mere saath <span class="sf">live practice karo</span></h4><p>Post kholo aur slides ek ek karke dekho. Saath me practice file kholo aur har step khud karke dekho, tabhi formula yaad rahega. Roz ek nayi trick aati hai, follow kar lo taaki agli post chhoote nahi.</p></div>`;
+const pv=u=>/instagram\.com/.test(u)?['Instagram',igIcon]:/facebook\.com/.test(u)?['Facebook',fbIcon]:['YouTube',ytIcon];
+function card(cls,pt,h,s,yt,ig,fb,soon,cover,msg,link,soonHtml){
  const btn=(okUrl(yt)?`<a class="yt" href="${esc(yt)}" target="_blank" rel="noopener">${ytIcon}YouTube</a>`:'')+(okUrl(ig)?`<a class="ig" href="${esc(ig)}" target="_blank" rel="noopener">${igIcon}Instagram</a>`:'')+(okUrl(fb)?`<a class="fbk" href="${esc(fb)}" target="_blank" rel="noopener">${fbIcon}Facebook</a>`:'');
  const img=(okUrl(yt)&&ytId(yt))?`<img src="https://i.ytimg.com/vi/${ytId(yt)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:(cover?`<img class="pc" src="${cover}" alt="" loading="lazy" decoding="async">`:'');
- const go=okUrl(link)?link:(okUrl(yt)?yt:CH);
- const cov=`<div class="cov">${pt?`<span class="pt">${esc(pt)}</span>`:''}<b>${esc(h)}</b>${s?`<i>${esc(s)}</i>`:''}${img}<a class="covlink" href="${esc(go)}" target="_blank" rel="noopener" aria-label="YouTube par video dekho"><span class="play${img?'':' corner'}" aria-hidden="true">${ytIcon}</span></a></div>`;
- const links=btn?`<div class="grp">${btn}</div>`:`<span class="soon">${esc(soon||'Video jald aayega')}</span>`;
+ const go=[link,yt,ig,fb].find(okUrl)||CH,[pn,pi]=pv(go);
+ const cov=`<div class="cov">${pt?`<span class="pt">${esc(pt)}</span>`:''}<b>${esc(h)}</b>${s?`<i>${esc(s)}</i>`:''}${img}<a class="covlink" href="${esc(go)}" target="_blank" rel="noopener" aria-label="${pn} par video dekho"><span class="play${img?'':' corner'}" aria-hidden="true">${pi}</span></a></div>`;
+ const links=btn?`<div class="grp">${btn}</div>`:(soonHtml||`<span class="soon">${esc(soon||'Video jald aayega')}</span>`);
  const subBtn=`<a class="subnow" href="${SUB}" target="_blank" rel="noopener">${ytIcon}Subscribe now for more!</a>`;
  if(cls==='wide')return `<article class="ep wide">${cov}<div class="side">${msg||MSG}<div class="bt">${links}</div>${subBtn}</div></article>`;
  return `<article class="ep ${cls}">${cov}<div class="bt">${links}</div></article>`;
@@ -611,13 +640,25 @@ function related(k){
 function media(k){
  const box=$('series');
  if(!k){box.innerHTML='';return}
- const s=S[norm(k)],v=vids(k),o=D.find(x=>norm(x.k)===norm(k));
+ const s=S[norm(k)],v=vids(k),o=D.find(x=>norm(x.k)===norm(k)),files=(o&&o.files)||[];
+ const has=x=>okUrl(x.yt)||okUrl(x.ig)||okUrl(x.fb);
+ /* carousel / PDF posts with their own links, one card each (same post only once) */
+ const seen={};const posts=files.filter(f=>f.c==='Carousel'||f.c==='PDF').map(f=>({f,p:f.post||CP[f.id]||{}})).filter(x=>{if(!has(x.p))return false;const id=x.p.ig||x.p.yt||x.p.fb;if(seen[id])return false;seen[id]=1;return true});
+ const postCards=list=>list.slice(0,6).map(x=>card('',x.f.c==='PDF'?'PDF':'CAROUSEL',x.f.t,'',x.p.yt,x.p.ig,x.p.fb,'',null,null,x.p.ig||x.p.yt||x.p.fb)).join('');
+ const more=posts.length>6?`<p class="morep">Baaki ${posts.length-6} posts ki files upar list me hain.</p>`:'';
+ const reelT=(files.find(f=>f.c==='Reel')||files[0]||{t:k}).t;
  let html='';
  if(s){
-  html=`<section class="ser"><h3>${esc(s.title.split("|")[0])}<span class="sf">${esc(s.title.split("|")[1]||"")}</span></h3>${MSG}<div class="eps">${s.parts.map((p,i)=>card('',`PART ${i+1}/${s.parts.length}`,p.h,p.s,v['yt'+(i+1)],v['ig'+(i+1)],v['fb'+(i+1)],p.d)).join('')}</div>${okUrl(v.pl)?`<a class="pl" href="${esc(v.pl)}" target="_blank" rel="noopener">${ytIcon}Poori series YouTube par</a>`:''}${related(k)}</section>`;
- }else if(okUrl(v.yt)||okUrl(v.ig)||okUrl(v.fb)){
-  const nx=(EXTRA[norm(k)]||[]).length;
-  html=`<section class="ser one"><h3>${nx?`Is file ke <span class="sf">${nx+1} video</span>`:`Is file ka <span class="sf">video</span>`}</h3><div class="eps">${card('wide',k,o.files[0].t,'',v.yt,v.ig,v.fb,'',VC[norm(k)])}${extraCards(k)}</div>${related(k)}</section>`;
+  const parts=s.parts.map((p,i)=>({p,yt:v['yt'+(i+1)],ig:v['ig'+(i+1)],fb:v['fb'+(i+1)]}));
+  const anyLive=parts.some(has);
+  const cards=parts.map((x,i)=>card('',`PART ${i+1}/${parts.length}`,x.p.h,x.p.s,x.yt,x.ig,x.fb,x.p.d,null,null,'',x.p.at?upcoming(k,`${s.title.split('|')[0]} Part ${i+1}`,x.p.at):'')).join('');
+  const other=(has(v)?card('','REEL',reelT,'',v.yt,v.ig,v.fb,'',VC[norm(k)]):'')+postCards(posts);
+  html=`<section class="ser"><h3>${esc(s.title.split("|")[0])}<span class="sf">${esc(s.title.split("|")[1]||"")}</span></h3>${anyLive?MSG:MSG_SOON}<div class="eps">${cards}</div>${okUrl(v.pl)?`<a class="pl" href="${esc(v.pl)}" target="_blank" rel="noopener">${ytIcon}Poori series YouTube par</a>`:''}${FOLLOW}${other?`<h3 class="h3b">Is topic ki <span class="sf">aur videos</span></h3><div class="eps">${other}</div>`:''}${related(k)}</section>`;
+ }else if(has(v)){
+  const nx=extraList(k).length;
+  html=`<section class="ser one"><h3>${nx?`Is file ke <span class="sf">${nx+1} video</span>`:`Is file ka <span class="sf">video</span>`}</h3><div class="eps">${card('wide',k,reelT,'',v.yt,v.ig,v.fb,'',VC[norm(k)])}${extraCards(k)}</div>${posts.length?`<div class="eps eps3">${postCards(posts.filter(x=>![v.yt,v.ig,v.fb].includes(x.p.ig||x.p.yt||x.p.fb)))}</div>`:''}${related(k)}</section>`;
+ }else if(posts.length){
+  html=`<section class="ser"><h3>${posts.length>1?`Is topic ki <span class="sf">${posts.length} posts</span>`:`Is file ki <span class="sf">post</span>`}</h3>${MSG_POST}<div class="eps">${postCards(posts)}</div>${more}${FOLLOW}${related(k)}</section>`;
  }else if(o){html=`<section class="ser one"><h3>Aur seekhna <span class="sf">hai?</span></h3>${related(k)}</section>`}
  box.innerHTML=html;
 }
@@ -638,6 +679,10 @@ function draw(){
  rows.innerHTML=list.length?list.map(r=>`<tr${n?' class="hit"':''}><td class="rn">${R.indexOf(r)+2}</td><td class="k">${esc(r.k)}</td><td class="t">${esc(r.t)}</td><td class="tc"><span class="ty ${esc(r.c)}">${esc(r.c)}</span></td><td class="dc">${live(r)?`<a class="dl" href="#" data-id="${esc(r.id)}" rel="nofollow">${ic}Download</a>`:`<span class="dl off" aria-disabled="true" title="Video live hone par file khulegi">${ic}Coming soon!!!</span>`}</td><td class="vc">${vcell(r)}</td></tr>`).join('')
   :`<tr class="empty"><td colspan="6"><b>#N/A</b>: "${esc(q.value)}" abhi list me nahi hai. Spelling check karo. Post abhi aayi hai to thodi der me file yahan aa jayegi.</td></tr>`;
 }
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button.ics');if(!b)return;const t=Date.parse(b.dataset.at);if(isNaN(t))return;
+ const f=x=>new Date(x).toISOString().replace(/[-:]|\.\d{3}/g,''),d=remDetails(b.dataset.k).replace(/\n/g,'\\n');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Excel in Seconds//Reminder//HI','BEGIN:VEVENT','UID:'+t+'-'+norm(b.dataset.k)+'@excelinseconds','DTSTAMP:'+f(Date.now()),'DTSTART:'+f(t),'DTEND:'+f(t+15*60000),'SUMMARY:Excel in Seconds: '+b.dataset.t,'DESCRIPTION:'+d,'URL:https://excelinseconds.digitalsathiindia.com/#'+slug(b.dataset.k),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Naya Excel video 15 minute me','TRIGGER:-PT15M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='excel-in-seconds-reminder.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);b.textContent='Reminder file khul gayi';});
 q.addEventListener('input',draw);
 $('sf').addEventListener('submit',e=>{e.preventDefault();draw();q.blur();$('sht').scrollIntoView({behavior:'smooth',block:'start'});if(q.value)history.replaceState(null,'','#'+slug(q.value.trim().toUpperCase()))});
 $('series').addEventListener('click',e=>{const b=e.target.closest('.rel button');if(!b)return;q.value=b.dataset.k;draw();$('sht').scrollIntoView({behavior:'smooth',block:'start'})});
