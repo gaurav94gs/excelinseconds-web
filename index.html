@@ -209,6 +209,18 @@ footer .wrap{padding-top:16px;padding-bottom:16px;display:flex;flex-wrap:wrap;ju
  .empty td{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.fg{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:rgba(5,20,12,.62);padding:18px}
+.fg[hidden]{display:none}
+.fgb{background:var(--bg);color:var(--ink);border-radius:18px;max-width:430px;width:100%;padding:22px 20px 18px;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center;position:relative}
+.fgb h3{font:800 22px/1.2 Archivo,sans-serif;margin:4px 0 6px}
+.fgb p{margin:0 0 14px;color:var(--mut);font:500 15px/1.45 Inter}
+.fgb .fb3{display:grid;gap:10px;margin:0 0 14px}
+.fgr{width:62px;height:62px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font:800 24px Archivo,sans-serif;color:var(--g2);background:conic-gradient(var(--g2) var(--p,0%),var(--hd) 0)}
+.fgr span{width:50px;height:50px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.fgo{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;border:0;border-radius:11px;min-height:48px;font:800 16px Inter;background:var(--g2);color:#fff;cursor:pointer}
+.fgo:disabled{background:var(--hd);color:var(--mut);cursor:wait}
+.fgx{position:absolute;top:8px;right:10px;border:0;background:none;font:700 22px Inter;color:var(--mut);cursor:pointer}
 </style>
 </head>
 <body>
@@ -338,6 +350,21 @@ footer .wrap{padding-top:16px;padding-bottom:16px;display:flex;flex-wrap:wrap;ju
   </div>
  </div>
 </section>
+
+<div class="fg" id="fg" hidden role="dialog" aria-modal="true" aria-labelledby="fgh">
+ <div class="fgb">
+  <button type="button" class="fgx" id="fgx" aria-label="Band karo">&times;</button>
+  <div class="fgr" id="fgr"><span id="fgn">5</span></div>
+  <h3 id="fgh">Aapki file taiyar ho rahi hai</h3>
+  <p>Tab tak ek tap me follow kar lo. Roz ek nayi Excel trick seedha aapke feed me.</p>
+  <div class="fb3">
+   <a class="s-yt" href="https://www.youtube.com/@excelinseconds94.gaurav?sub_confirmation=1" target="_blank" rel="noopener"><span class="lgb"><svg class="lg" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#FF0000"/><path d="M11.2 5.8v8.4l7.3-4.2z" fill="#fff"/></svg></span>Subscribe on YouTube</a>
+   <a class="s-ig" href="https://www.instagram.com/excelinseconds_gaurav/" target="_blank" rel="noopener"><span class="lgb"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igg" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6.5" fill="url(#igg)"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="16.4" cy="7.6" r="1.05" fill="#fff"/></svg></span>Follow on Instagram</a>
+   <a class="s-fb" href="https://www.facebook.com/excelinseconds94.gaurav" target="_blank" rel="noopener"><span class="lgb"><svg class="lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M16.7 15.5l.5-3.5h-3.4V9.8c0-1 .5-1.9 2-1.9h1.5v-3s-1.4-.2-2.7-.2c-2.7 0-4.5 1.6-4.5 4.7V12h-3v3.5h3V24h3.7v-8.5z" fill="#fff"/></svg></span>Follow on Facebook</a>
+  </div>
+  <button type="button" class="fgo" id="fgo" disabled>Download 5 second me khulega</button>
+ </div>
+</div>
 <footer><div class="wrap"><span>Excel in Seconds · Gaurav</span><span>Dekho nahi, karke seekho</span></div></footer>
 
 <script>
@@ -624,8 +651,21 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
   const url=URL.createObjectURL(new Blob([u],{type:j.m||'application/octet-stream'})),x=document.createElement('a');x.href=url;x.download=j.n||'practice-file';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);a.innerHTML=h})
  .catch(()=>{a.innerHTML=ic+'Phir try karo';setTimeout(()=>{a.innerHTML=h},3000)}).finally(()=>{delete a.dataset.busy})});
 if(LIVE_URL&&canEmbed){fetch(LIVE_URL).then(r=>r.json()).then(j=>{if(Array.isArray(j.files)&&j.files.length){D.length=0;j.files.forEach(o=>D.push(o))}const V=j.videos||{};for(const o of D){const x=Object.assign({},VX[norm(o.k)]||{},V[norm(o.k)]||{});o.v=Object.assign(x,o.v||{})}R=D.flatMap(o=>o.files.map(f=>({k:o.k,...f})));draw()}).catch(()=>{})}
+/* analytics: follow/subscribe taps (count only, nothing about the visitor) */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||!LIVE_URL||!canEmbed)return;const m=a.href.match(/youtube|instagram|facebook/);if(!m)return;const pl={youtube:'yt',instagram:'ig',facebook:'fb'}[m[0]],pc=a.closest('#fg')?'pop':a.closest('.follow')?'foot':'band';try{fetch(LIVE_URL+'?c='+pl+'_'+pc,{mode:'no-cors',keepalive:true})}catch(x){}},true);
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})
+</script>
+<script>/* follow popup before download (not mandatory) */
+{const fg=document.getElementById('fg'),fgo=document.getElementById('fgo'),fgn=document.getElementById('fgn'),fgr=document.getElementById('fgr');let tgt=null,tm=null;const N=5;
+function shut(){fg.hidden=true;clearInterval(tm)}
+document.getElementById('fgx').onclick=shut;fg.addEventListener('click',e=>{if(e.target===fg)shut()});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.dl[data-id]');if(!a||a.dataset.ok||a.dataset.busy)return;e.preventDefault();e.stopImmediatePropagation();
+ tgt=a;let t=N;fg.hidden=false;try{if(LIVE_URL&&canEmbed)fetch(LIVE_URL+'?c=popup',{mode:'no-cors',keepalive:true})}catch(x){}fgo.disabled=true;fgn.textContent=t;fgr.style.setProperty('--p','0%');fgo.textContent='Download '+t+' second me khulega';clearInterval(tm);
+ tm=setInterval(()=>{t--;fgn.textContent=Math.max(t,0);fgr.style.setProperty('--p',((N-t)/N*100)+'%');if(t>0){fgo.textContent='Download '+t+' second me khulega'}else{clearInterval(tm);fgn.textContent='\u2713';fgo.disabled=false;fgo.textContent='!!!Download Free!!!'}},1000)},true);
+fgo.onclick=()=>{if(!tgt)return;shut();tgt.dataset.ok=1;tgt.click();delete tgt.dataset.ok}}
+
+</script>
 </body>
 </html>
