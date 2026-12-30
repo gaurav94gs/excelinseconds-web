@@ -39,12 +39,12 @@ const API='https://script.google.com/macros/s/AKfycbys8RcVDYWjez5j-01AvPNKjw3ehq
 const $=i=>document.getElementById(i),IST=()=>new Date(Date.now()+330*60000).toISOString().slice(0,10).replace(/-/g,'');
 const sum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
 const tp=(t,p)=>Object.entries(t||{}).filter(([k])=>k.startsWith(p+'_')).reduce((a,[,v])=>a+v,0);
-const fmt=s=>{const d=new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6));return d.toLocaleDateString('hi-IN',{day:'numeric',month:'short',weekday:'short'})};
+const fmt=s=>{const d=new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6));return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',weekday:'short'})};
 let sel=IST(),mon=sel.slice(0,6);
-function months(){const ks=new Set(Object.keys(S.days).map(k=>k.slice(0,6)));ks.add(IST().slice(0,6));const a=[...ks].sort().reverse();$('mo').innerHTML=a.map(m=>`<option value="${m}">${new Date(+m.slice(0,4),+m.slice(4)-1,1).toLocaleDateString('hi-IN',{month:'long',year:'numeric'})}</option>`).join('');$('mo').value=mon}
+function months(){const ks=new Set(Object.keys(S.days).map(k=>k.slice(0,6)));ks.add(IST().slice(0,6));const a=[...ks].sort().reverse();$('mo').innerHTML=a.map(m=>`<option value="${m}">${new Date(+m.slice(0,4),+m.slice(4)-1,1).toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</option>`).join('');$('mo').value=mon}
 function draw(){months();const D=S.days,y=+mon.slice(0,4),m=+mon.slice(4)-1,first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
  let V=0,DL=0,P=0,Y=0,I=0,F=0,files={};const mx=Math.max(1,...Object.keys(D).filter(k=>k.startsWith(mon)).map(k=>D[k].v||0));
- let h=['Ra','So','Ma','Bu','Gu','Sh','Sha'].map(x=>`<div class="dow">${x}</div>`).join('')+'<div class="day e"></div>'.repeat(first);
+ let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="dow">${x}</div>`).join('')+'<div class="day e"></div>'.repeat(first);
  for(let i=1;i<=n;i++){const k=mon+String(i).padStart(2,'0'),o=D[k]||{},v=o.v||0,dl=sum(o.d);V+=v;DL+=dl;P+=(o.t||{}).popup||0;Y+=tp(o.t,'yt');I+=tp(o.t,'ig');F+=tp(o.t,'fb');for(const[id,c]of Object.entries(o.d||{}))files[id]=(files[id]||0)+c;
   const lv=v?(v/mx>.66?'l3':v/mx>.33?'l2':'l1'):'';h+=`<button class="day ${lv} ${k==sel?'sel':''} ${k==IST()?'today':''}" data-k="${k}"><span class="n">${i}</span><span class="v">${v||''}</span><span class="d">${dl?dl+' download':''}</span></button>`}
  $('cal').innerHTML=h;$('cal').querySelectorAll('.day[data-k]').forEach(b=>b.onclick=()=>{sel=b.dataset.k;draw()});
@@ -58,6 +58,6 @@ function day(){const o=S.days[sel]||{},t=o.t||{};$('dh').textContent=fmt(sel);
  $('dx').innerHTML='<div class="row"><span class="k">Follow tap kahan se</span><span></span></div>'+rows.join('');
  const f=Object.entries(o.d||{}).sort((a,b)=>b[1]-a[1]);$('df').innerHTML='<div class="row"><span class="k">Is din ke downloads</span><span></span></div>'+(f.length?f.map(([id,c])=>`<div class="row"><span>${S.names[id]||'Purani file'}</span><b>${c}</b></div>`).join(''):'<p class="mute">Is din koi download nahi.</p>')}
 $('mo').onchange=e=>{mon=e.target.value;sel=mon+'01';draw()};
-function refresh(){$('up').textContent='Update ho raha hai...';fetch(API+'?s='+encodeURIComponent(KEY)).then(r=>r.json()).then(j=>{if(!j.days){$('up').textContent='Link galat hai';return}S=j;draw();$('up').textContent='Abhi update hua '+new Date().toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit'})}).catch(()=>$('up').textContent='Update nahi ho paya')}
+function refresh(){$('up').textContent='Update ho raha hai...';fetch(API+'?s='+encodeURIComponent(KEY)).then(r=>r.json()).then(j=>{if(!j.days){$('up').textContent='Link galat hai';return}S=j;draw();$('up').textContent='Abhi update hua '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}).catch(()=>$('up').textContent='Update nahi ho paya')}
 $('rf').onclick=refresh;draw();refresh();setInterval(refresh,60000);
 </script></body></html>
