@@ -585,6 +585,9 @@ function vcell(r){
 const CL=["12XvWdzCQnj-svHvmF2piM1B7koafAMvU", "1rMHJCC8Ja2R8ZJGMsYNIfwx8zJDpbUm9", "1_3uBJCx_uE0IEUhmDwHt_sDMNeZkrp6X", "1vZYgKyxhtdJ8y5dAGEkEWjNTUvE1HkTb", "1OUTTS0DBW_KTKvydq5Uu4GjJo1m5ZRO9", "1PG9o_DBdYtu9uuZ1HXp0AW5NaAHQyy1X", "1SJNuhb6VF0Cc68s8iBjUuFywdmSTTn2U", "1RtOFt4WOuFVTsEvY2u2ERoisL1fknfXX", "1SuJC4olzJrUJ7ovyhxZR0CBCj7CO9ZlX", "1wXhklZRBYc5ZWoMdebzpbwS_PUbod274", "1WCtaRpvJND9T3_kAmEifESILRXDuPcu-", "1JOc78v7oJjxxKYT25uh-OZq9H_YJfseW", "1FIEn1wFYuRdmOMqSDV_38_ncq4ZWEiMx", "1kRHt5B1iZ2A9dHW-BjqnuDlEtDvQk7YV", "1WMoGM1AW4nfjQe_QsJq2Fsyx_W7HjlOG"];
 const live=r=>{if(r.locked||!r.id)return false;const v=vids(r.k);const ks=Object.keys(v).filter(x=>okUrl(v[x]));if(r.c==='Carousel'||r.c==='PDF')return CL.includes(r.id)||ks.length>0;return r.c==='Series'?ks.some(x=>/^(yt|ig|fb)\d|^pl$/.test(x)):ks.length>0};
 const vids=k=>{const o=D.find(x=>norm(x.k)===norm(k));return (o&&o.v)||{}};
+/* bonus reels: same keyword and practice file, a different style. Shown as extra cards under the main video. */
+const EXTRA={SEARCH:[{h:'Bonus reel: naya style, wahi trick',ig:'https://www.instagram.com/reel/DhlE6-2s_Mr/'}]};
+const extraCards=k=>(EXTRA[norm(k)]||[]).map(x=>card('','BONUS',x.h,'',x.yt,x.ig,x.fb,'')).join('');
 const CH='https://www.youtube.com/@excelinseconds94.gaurav';
 const SUB=CH+'?sub_confirmation=1';
 const MSG=`<div class="msg"><h4>Mere saath <span class="sf">live practice karo</span></h4><p>Video par click karo ya neeche ka button dabao. Video chalao, saath me practice file kholo aur har step khud karke dekho. Dekhne se zyada, khud karne se Excel yaad rehta hai. Roz bas 60 second do: aaj ek trick, kal ek aur, aur ek mahine me office ka kaam aadhe time me khatam hone lagega. Tum kar sakte ho, shuruaat aaj se karo!</p></div>`;
@@ -611,7 +614,7 @@ function media(k){
  if(s){
   html=`<section class="ser"><h3>${esc(s.title.split("|")[0])}<span class="sf">${esc(s.title.split("|")[1]||"")}</span></h3>${MSG}<div class="eps">${s.parts.map((p,i)=>card('',`PART ${i+1}/${s.parts.length}`,p.h,p.s,v['yt'+(i+1)],v['ig'+(i+1)],v['fb'+(i+1)],p.d)).join('')}</div>${okUrl(v.pl)?`<a class="pl" href="${esc(v.pl)}" target="_blank" rel="noopener">${ytIcon}Poori series YouTube par</a>`:''}${related(k)}</section>`;
  }else if(okUrl(v.yt)||okUrl(v.ig)||okUrl(v.fb)){
-  html=`<section class="ser one"><h3>Is file ka <span class="sf">video</span></h3><div class="eps">${card('wide',k,o.files[0].t,'',v.yt,v.ig,v.fb,'',VC[norm(k)])}</div>${related(k)}</section>`;
+  html=`<section class="ser one"><h3>Is file ka <span class="sf">video</span></h3><div class="eps">${card('wide',k,o.files[0].t,'',v.yt,v.ig,v.fb,'',VC[norm(k)])}${extraCards(k)}</div>${related(k)}</section>`;
  }else if(o){html=`<section class="ser one"><h3>Aur seekhna <span class="sf">hai?</span></h3>${related(k)}</section>`}
  box.innerHTML=html;
 }
