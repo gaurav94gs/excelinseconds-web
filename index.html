@@ -125,6 +125,7 @@ tr.hit td.k{box-shadow:inset 3px 0 0 var(--g3)}
 .ctaf a .lg{width:20px;height:auto}
 .ctaf .fy{background:#e11d1d}.ctaf .fi{background:#c13584}
 .h3b{margin-top:18px!important}
+.ser.one .eps.eps3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:12px}
 .morep{text-align:center;font:600 13px Inter;color:var(--mut);margin:8px 0 0}
 .soon{display:flex;align-items:center;justify-content:center;min-height:44px;width:100%;border-radius:10px;background:var(--hd);color:var(--mut);font-weight:600;font-size:13px;text-align:center;padding:0 6px}
 .ser.one .eps{grid-template-columns:minmax(0,1fr)}
@@ -585,7 +586,8 @@ const canEmbed=!/claude|anthropic/.test(location.hostname);
 /* column E: the same 3 video links as the search card */
 function vcell(r){
  const v=vids(r.k),cp=r.post||CP[r.id];let yt=v.yt,ig=v.ig,fb=v.fb;
- if((r.c==='Carousel'||r.c==='PDF')&&cp){yt=cp.yt;ig=cp.ig;fb=cp.fb}
+ if(cp&&(okUrl(cp.yt)||okUrl(cp.ig)||okUrl(cp.fb))){yt=cp.yt;ig=cp.ig;fb=cp.fb}
+ else if((r.c==='Carousel'||r.c==='PDF')&&R.some(x=>x.k===r.k&&(x.c==='Reel'||x.c==='Series'))){yt=ig=fb=''}
  if(r.c==='Series'){yt=ig=fb='';for(let i=1;i<=9&&!(yt||ig||fb);i++){yt=v['yt'+i];ig=v['ig'+i];fb=v['fb'+i]}}
  const a=(u,cls,icon,name)=>okUrl(u)?`<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" title="${name} par dekho" aria-label="${name} par post dekho">${icon}</a>`:'';
  const h=a(yt,'yt',ytIcon,'YouTube')+a(ig,'ig',igIcon,'Instagram')+a(fb,'fbk',fbIcon,'Facebook');
@@ -643,8 +645,8 @@ function media(k){
  const s=S[norm(k)],v=vids(k),o=D.find(x=>norm(x.k)===norm(k)),files=(o&&o.files)||[];
  const has=x=>okUrl(x.yt)||okUrl(x.ig)||okUrl(x.fb);
  /* carousel / PDF posts with their own links, one card each (same post only once) */
- const seen={};const posts=files.filter(f=>f.c==='Carousel'||f.c==='PDF').map(f=>({f,p:f.post||CP[f.id]||{}})).filter(x=>{if(!has(x.p))return false;const id=x.p.ig||x.p.yt||x.p.fb;if(seen[id])return false;seen[id]=1;return true});
- const postCards=list=>list.slice(0,6).map(x=>card('',x.f.c==='PDF'?'PDF':'CAROUSEL',x.f.t,'',x.p.yt,x.p.ig,x.p.fb,'',null,null,x.p.ig||x.p.yt||x.p.fb)).join('');
+ const seen={};[v.yt,v.ig,v.fb].forEach(u=>{if(u)seen[u]=1});const posts=files.filter(f=>f.c!=='Series').map(f=>({f,p:f.post||CP[f.id]||{}})).filter(x=>{if(!has(x.p))return false;const id=x.p.ig||x.p.yt||x.p.fb;if(seen[id])return false;seen[id]=1;return true});
+ const postCards=list=>list.slice(0,6).map(x=>card('',x.f.c==='PDF'?'PDF':x.f.c==='Reel'?'REEL':'CAROUSEL',x.f.t,'',x.p.yt,x.p.ig,x.p.fb,'',null,null,x.p.ig||x.p.yt||x.p.fb)).join('');
  const more=posts.length>6?`<p class="morep">Baaki ${posts.length-6} posts ki files upar list me hain.</p>`:'';
  const reelT=(files.find(f=>f.c==='Reel')||files[0]||{t:k}).t;
  let html='';
@@ -664,6 +666,7 @@ function media(k){
 }
 
 const ic='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 11l6 6 6-6M4 21h16"/></svg>';
+let feedDone=!canEmbed; /* true once the live list has loaded (or failed) */
 function draw(){
  const n=norm(q.value);
  let list=R.filter(r=>!type||r.c===type);
@@ -675,9 +678,9 @@ function draw(){
  media(exact&&list.length?list[0].k:'');
  nb.textContent=n?(list.length?'A'+(R.indexOf(list[0])+2):'#N/A'):'A1';
  cnt.textContent=list.length;
- st.textContent=!n?'Ready':list.length?(exact?'Mil gayi! Download dabao':'Ye milte julte keywords mile'):'Keyword nahi mila';
+ st.textContent=!n?'Ready':(!list.length&&!feedDone)?'Dhundh rahe hain...':list.length?(exact?'Mil gayi! Download dabao':'Ye milte julte keywords mile'):'Keyword nahi mila';
  rows.innerHTML=list.length?list.map(r=>`<tr${n?' class="hit"':''}><td class="rn">${R.indexOf(r)+2}</td><td class="k">${esc(r.k)}</td><td class="t">${esc(r.t)}</td><td class="tc"><span class="ty ${esc(r.c)}">${esc(r.c)}</span></td><td class="dc">${live(r)?`<a class="dl" href="#" data-id="${esc(r.id)}" rel="nofollow">${ic}Download</a>`:`<span class="dl off" aria-disabled="true" title="Video live hone par file khulegi">${ic}Coming soon!!!</span>`}</td><td class="vc">${vcell(r)}</td></tr>`).join('')
-  :`<tr class="empty"><td colspan="6"><b>#N/A</b>: "${esc(q.value)}" abhi list me nahi hai. Spelling check karo. Post abhi aayi hai to thodi der me file yahan aa jayegi.</td></tr>`;
+  :!feedDone?`<tr class="empty"><td colspan="6">"${esc(q.value)}" ki file dhundh rahe hain, ek second ruko...</td></tr>`:`<tr class="empty"><td colspan="6"><b>#N/A</b>: "${esc(q.value)}" abhi list me nahi hai. Spelling check karo. Post abhi aayi hai to thodi der me file yahan aa jayegi.</td></tr>`;
 }
 q.addEventListener('input',draw);
 $('sf').addEventListener('submit',e=>{e.preventDefault();draw();q.blur();$('sht').scrollIntoView({behavior:'smooth',block:'start'});if(q.value)history.replaceState(null,'','#'+slug(q.value.trim().toUpperCase()))});
@@ -697,7 +700,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
  fetch(LIVE_URL+'?f='+encodeURIComponent(a.dataset.id)).then(r=>r.json()).then(j=>{if(!j.b)throw 0;const s=atob(j.b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
   const url=URL.createObjectURL(new Blob([u],{type:j.m||'application/octet-stream'})),x=document.createElement('a');x.href=url;x.download=j.n||'practice-file';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);a.innerHTML=h})
  .catch(()=>{a.innerHTML=ic+'Phir try karo';setTimeout(()=>{a.innerHTML=h},3000)}).finally(()=>{delete a.dataset.busy})});
-if(LIVE_URL&&canEmbed){fetch(LIVE_URL).then(r=>r.json()).then(j=>{if(Array.isArray(j.files)&&j.files.length){D.length=0;j.files.forEach(o=>D.push(o))}const V=j.videos||{};for(const o of D){const x=Object.assign({},VX[norm(o.k)]||{},V[norm(o.k)]||{});o.v=Object.assign(x,o.v||{})}R=D.flatMap(o=>o.files.map(f=>({k:o.k,...f})));draw()}).catch(()=>{})}
+if(LIVE_URL&&canEmbed){fetch(LIVE_URL).then(r=>r.json()).then(j=>{feedDone=true;if(Array.isArray(j.files)&&j.files.length){D.length=0;j.files.forEach(o=>D.push(o))}const V=j.videos||{};for(const o of D){const x=Object.assign({},VX[norm(o.k)]||{},V[norm(o.k)]||{});o.v=Object.assign(x,o.v||{})}R=D.flatMap(o=>o.files.map(f=>({k:o.k,...f})));draw()}).catch(()=>{feedDone=true;draw()})}
 /* analytics: follow/subscribe taps (count only, nothing about the visitor) */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||!LIVE_URL||!canEmbed)return;const m=a.href.match(/youtube|instagram|facebook/);if(!m)return;const pl={youtube:'yt',instagram:'ig',facebook:'fb'}[m[0]],pc=a.closest('#fg')?'pop':a.closest('.follow')?'foot':'band';try{fetch(LIVE_URL+'?ev='+pl+'_'+pc,{mode:'no-cors',keepalive:true}).catch(()=>{})}catch(x){}},true);
 }
