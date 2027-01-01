@@ -233,6 +233,7 @@ footer .wrap{padding-top:16px;padding-bottom:16px;display:flex;flex-wrap:wrap;ju
 .fgo{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;border:0;border-radius:11px;min-height:48px;font:800 16px Inter;background:var(--g2);color:#fff;cursor:pointer}
 .fgo:disabled{background:var(--hd);color:var(--mut);cursor:wait}
 .fgx{position:absolute;top:8px;right:10px;border:0;background:none;font:700 22px Inter;color:var(--mut);cursor:pointer}
+body.wait #rows{opacity:.45;transition:opacity .2s}
 </style>
 </head>
 <body>
@@ -678,7 +679,7 @@ function draw(){
  media(exact&&list.length?list[0].k:'');
  nb.textContent=n?(list.length?'A'+(R.indexOf(list[0])+2):'#N/A'):'A1';
  cnt.textContent=list.length;
- st.textContent=!n?'Ready':(!list.length&&!feedDone)?'Dhundh rahe hain...':list.length?(exact?'Mil gayi! Download dabao':'Ye milte julte keywords mile'):'Keyword nahi mila';
+ st.textContent=!n?(feedDone?'Ready':'Nayi list aa rahi hai...'):(!list.length&&!feedDone)?'Dhundh rahe hain...':list.length?(exact?'Mil gayi! Download dabao':'Ye milte julte keywords mile'):'Keyword nahi mila';
  rows.innerHTML=list.length?list.map(r=>`<tr${n?' class="hit"':''}><td class="rn">${R.indexOf(r)+2}</td><td class="k">${esc(r.k)}</td><td class="t">${esc(r.t)}</td><td class="tc"><span class="ty ${esc(r.c)}">${esc(r.c)}</span></td><td class="dc">${live(r)?`<a class="dl" href="#" data-id="${esc(r.id)}" rel="nofollow">${ic}Download</a>`:`<span class="dl off" aria-disabled="true" title="Video live hone par file khulegi">${ic}Coming soon!!!</span>`}</td><td class="vc">${vcell(r)}</td></tr>`).join('')
   :!feedDone?`<tr class="empty"><td colspan="6">"${esc(q.value)}" ki file dhundh rahe hain, ek second ruko...</td></tr>`:`<tr class="empty"><td colspan="6"><b>#N/A</b>: "${esc(q.value)}" abhi list me nahi hai. Spelling check karo. Post abhi aayi hai to thodi der me file yahan aa jayegi.</td></tr>`;
 }
@@ -700,7 +701,13 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
  fetch(LIVE_URL+'?f='+encodeURIComponent(a.dataset.id)).then(r=>r.json()).then(j=>{if(!j.b)throw 0;const s=atob(j.b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
   const url=URL.createObjectURL(new Blob([u],{type:j.m||'application/octet-stream'})),x=document.createElement('a');x.href=url;x.download=j.n||'practice-file';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);a.innerHTML=h})
  .catch(()=>{a.innerHTML=ic+'Phir try karo';setTimeout(()=>{a.innerHTML=h},3000)}).finally(()=>{delete a.dataset.busy})});
-if(LIVE_URL&&canEmbed){fetch(LIVE_URL).then(r=>r.json()).then(j=>{feedDone=true;if(Array.isArray(j.files)&&j.files.length){D.length=0;j.files.forEach(o=>D.push(o))}const V=j.videos||{};for(const o of D){const x=Object.assign({},VX[norm(o.k)]||{},V[norm(o.k)]||{});o.v=Object.assign(x,o.v||{})}R=D.flatMap(o=>o.files.map(f=>({k:o.k,...f})));draw()}).catch(()=>{feedDone=true;draw()})}
+if(LIVE_URL&&canEmbed){
+ /* the live list: used at once from this browser's last copy (if under a day old), then refreshed */
+ const useFeed=j=>{if(Array.isArray(j.files)&&j.files.length){D.length=0;j.files.forEach(o=>D.push(o))}const V=j.videos||{};for(const o of D){const x=Object.assign({},VX[norm(o.k)]||{},V[norm(o.k)]||{});o.v=Object.assign(x,o.v||{})}R=D.flatMap(o=>o.files.map(f=>({k:o.k,...f})))};
+ let had=false;try{const c=JSON.parse(localStorage.getItem('eis_feed')||'null');if(c&&Date.now()-Date.parse(c.updated)<864e5){useFeed(c);had=true}}catch(x){}
+ if(!had)document.body.classList.add('wait');draw();
+ const done=()=>{feedDone=true;document.body.classList.remove('wait');draw()};
+ fetch(LIVE_URL).then(r=>r.json()).then(j=>{try{localStorage.setItem('eis_feed',JSON.stringify(j))}catch(x){}useFeed(j);done()}).catch(done)}
 /* analytics: follow/subscribe taps (count only, nothing about the visitor) */
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||!LIVE_URL||!canEmbed)return;const m=a.href.match(/youtube|instagram|facebook/);if(!m)return;const pl={youtube:'yt',instagram:'ig',facebook:'fb'}[m[0]],pc=a.closest('#fg')?'pop':a.closest('.follow')?'foot':'band';try{fetch(LIVE_URL+'?ev='+pl+'_'+pc,{mode:'no-cors',keepalive:true}).catch(()=>{})}catch(x){}},true);
 }
